@@ -509,5 +509,11 @@
   "stores": {
     "title": "Find a Store",
     "directions": "Get directions"
+  },
+  "theme": {
+    "toggle": "Theme: {mode}. Click to change.",
+    "light": "Light",
+    "dark": "Dark",
+    "auto": "System"
   }
 }

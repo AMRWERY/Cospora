@@ -96,6 +96,12 @@ export default defineNuxtConfig({
         {
           // src: "https://cdnjs.cloudflare.com/ajax/libs/flowbite/2.3.0/datepicker.min.js",
         },
+        {
+          // apply the saved theme before first paint so there is no light/dark flash
+          tagPosition: "head",
+          innerHTML:
+            "(function(){try{var m=localStorage.getItem('cospora-theme')||'auto';var d=m==='dark'||(m==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.classList.add(d?'dark':'light')}catch(e){}})()",
+        },
       ],
       noscript: [],
       link: [

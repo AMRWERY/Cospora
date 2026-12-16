@@ -17,3 +17,59 @@
   direction: ltr;
   text-align: left;
 }
+
+/* ------------------------------------------------------------------
+   Dark theme. Dark values for the shared palette classes so every page
+   is covered. `:where()` keeps these rules at the lowest specificity,
+   so component-level `dark:` classes still win.
+------------------------------------------------------------------- */
+:root { color-scheme: light; }
+:root.dark { color-scheme: dark; }
+
+html, body { transition: background-color 0.3s ease, color 0.3s ease; }
+
+:where(.dark) body { background-color: #0b1120; color: #e5e7eb; }
+
+:where(.dark) .bg-white,
+:where(.dark) .bg-\[\#f7f7f7\] { background-color: #111827; }
+:where(.dark) .bg-gray-50 { background-color: #0f172a; }
+:where(.dark) .bg-gray-100 { background-color: #1f2937; }
+:where(.dark) .bg-gray-200 { background-color: #374151; }
+:where(.dark) .bg-black { background-color: #374151; }
+
+:where(.dark) .text-black,
+:where(.dark) .text-gray-900,
+:where(.dark) .text-slate-900 { color: #f3f4f6; }
+:where(.dark) .text-gray-800,
+:where(.dark) .text-gray-700,
+:where(.dark) .text-neutral-700 { color: #e5e7eb; }
+:where(.dark) .text-gray-600,
+:where(.dark) .text-gray-500,
+:where(.dark) .text-neutral-600,
+:where(.dark) .text-neutral-500 { color: #9ca3af; }
+:where(.dark) .text-gray-400 { color: #8b95a5; }
+
+:where(.dark) .border,
+:where(.dark) .border-b,
+:where(.dark) .border-t,
+:where(.dark) .border-gray-100,
+:where(.dark) .border-gray-200,
+:where(.dark) .border-gray-300,
+:where(.dark) .border-gray-400,
+:where(.dark) .border-neutral-300 { border-color: #374151; }
+:where(.dark) .border-black,
+:where(.dark) .border-gray-700,
+:where(.dark) .border-gray-800 { border-color: #9ca3af; }
+
+:where(.dark) .hover\:bg-gray-100:hover,
+:where(.dark) .hover\:bg-gray-50:hover { background-color: #1f2937; }
+
+:where(.dark) input:not([type='checkbox']):not([type='radio']):not([type='range']),
+:where(.dark) textarea,
+:where(.dark) select {
+  background-color: #1f2937;
+  color: #f3f4f6;
+  border-color: #374151;
+}
+:where(.dark) ::placeholder { color: #6b7280; }
+:where(.dark) img { filter: brightness(0.92); }
