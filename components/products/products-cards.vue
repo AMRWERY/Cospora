@@ -22,9 +22,9 @@
               :class="isInWishlist(card.id) ? 'text-red-600' : 'text-gray-500'" />
           </button>
           <button type="button" class="absolute z-10 rounded-full top-16 end-5" data-twe-toggle="tooltip"
-            title="Add to Compare" data-twe-placement="bottom" @click.stop="toggleCompare(index)">
-            <icon :name="isCompare[index] ? 'ion:git-compare-sharp' : 'ion:ios-git-compare'" class="w-5 h-5"
-              :class="isCompare[index] ? 'text-red-400' : 'text-gray-500'" />
+            title="Add to Compare" data-twe-placement="bottom" @click.stop="compare.toggle(card)">
+            <icon :name="compare.has(card.id) ? 'ion:git-compare-sharp' : 'ion:ios-git-compare'" class="w-5 h-5"
+              :class="compare.has(card.id) ? 'text-red-400' : 'text-gray-500'" />
           </button>
         </div>
 
@@ -106,11 +106,11 @@
                 {{ isInWishlist(card.id) ? 'Remove wishlist' : 'Add to wishlist' }}
               </span>
             </button>
-            <button type="button" class="flex items-center space-s-2" @click.stop="toggleCompare(index)">
-              <icon :name="isCompare[index] ? 'ion:git-compare-sharp' : 'ion:ios-git-compare'" class="w-5 h-5"
-                :class="isCompare[index] ? 'text-red-400' : 'text-gray-500'" />
+            <button type="button" class="flex items-center space-s-2" @click.stop="compare.toggle(card)">
+              <icon :name="compare.has(card.id) ? 'ion:git-compare-sharp' : 'ion:ios-git-compare'" class="w-5 h-5"
+                :class="compare.has(card.id) ? 'text-red-400' : 'text-gray-500'" />
               <span class="text-sm font-medium text-gray-700">
-                {{ isCompare[index] ? 'Remove Compare' : 'Add to Compare' }}
+                {{ compare.has(card.id) ? 'Remove Compare' : 'Add to Compare' }}
               </span>
             </button>
           </div>
@@ -163,7 +163,7 @@ const filteredProducts = computed(() => {
 watch(() => [collectionView.sortBy, collectionView.perPage], () => { currentPage.value = 1; });
 
 // const isFavorite = ref(products.value.map(() => false));
-const isCompare = ref(products.value.map(() => false));
+const compare = useCompareStore();
 
 const wishlistStore = useWishlistStore();
 
@@ -187,9 +187,6 @@ const toggleWishlist = async (product) => {
   }
 };
 
-const toggleCompare = (index) => {
-  isCompare.value[index] = !isCompare.value[index];
-};
 
 const props = defineProps({
   view: {

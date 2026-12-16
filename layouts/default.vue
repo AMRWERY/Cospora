@@ -10,6 +10,7 @@
       <Footer />
       <cookie-banner />
       <recent-purchase-popup />
+      <compare-bar />
     </div>
   </div>
 </template>

@@ -359,5 +359,20 @@
     "new": "New",
     "pre_order": "Pre Order",
     "sold_out": "Sold out"
+  },
+  "compare": {
+    "title": "Compare Products",
+    "empty": "You have no products to compare yet.",
+    "product": "Product",
+    "price": "Price",
+    "availability": "Availability",
+    "in_stock": "In stock",
+    "brand": "Brand",
+    "category": "Category",
+    "description": "Description",
+    "remove": "Remove",
+    "clear": "Clear all",
+    "compare_n": "Compare ({n})",
+    "max_reached": "You can compare up to {max} products."
   }
 }
