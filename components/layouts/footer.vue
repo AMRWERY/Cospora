@@ -10,16 +10,16 @@
               {{ $t('footer.navigate') }}
             </h6>
             <p class="mb-2.5 text-xs">
-              <NuxtLinkLocale to="">{{ $t('footer.blog') }}</NuxtLinkLocale>
+              <NuxtLinkLocale to="/blog">{{ $t('footer.blog') }}</NuxtLinkLocale>
             </p>
             <p class="mb-2.5 text-xs">
-              <NuxtLinkLocale to="">{{ $t('footer.about_us') }}</NuxtLinkLocale>
+              <NuxtLinkLocale to="/about-us">{{ $t('footer.about_us') }}</NuxtLinkLocale>
             </p>
             <p class="mb-2.5 text-xs">
-              <NuxtLinkLocale to="">{{ $t('footer.contact_us') }}</NuxtLinkLocale>
+              <NuxtLinkLocale to="/contact-us">{{ $t('footer.contact_us') }}</NuxtLinkLocale>
             </p>
             <p class="mb-2.5 text-xs">
-              <NuxtLinkLocale to="">{{ $t('footer.shipping_returns') }}</NuxtLinkLocale>
+              <NuxtLinkLocale to="/faqs">{{ $t('footer.shipping_returns') }}</NuxtLinkLocale>
             </p>
             <p class="mb-2.5 text-xs">
               <NuxtLinkLocale to="">{{ $t('footer.sitemap') }}</NuxtLinkLocale>
@@ -85,19 +85,19 @@
               {{ $t('footer.customer_service') }}
             </h6>
             <p class="mb-2.5 text-xs">
-              <NuxtLinkLocale to="">{{ $t('footer.search_teams') }}</NuxtLinkLocale>
+              <NuxtLinkLocale to="/search">{{ $t('footer.search_teams') }}</NuxtLinkLocale>
             </p>
             <p class="mb-2.5 text-xs">
-              <NuxtLinkLocale to="">{{ $t('footer.advanced_search') }}</NuxtLinkLocale>
+              <NuxtLinkLocale to="/search">{{ $t('footer.advanced_search') }}</NuxtLinkLocale>
             </p>
             <p class="mb-2.5 text-xs">
-              <NuxtLinkLocale to="">{{ $t('footer.help_faqs') }}</NuxtLinkLocale>
+              <NuxtLinkLocale to="/faqs">{{ $t('footer.help_faqs') }}</NuxtLinkLocale>
             </p>
             <p class="mb-2.5 text-xs">
-              <NuxtLinkLocale to="">{{ $t('footer.ask_an_beauty_expert') }}</NuxtLinkLocale>
+              <NuxtLinkLocale to="/contact-us">{{ $t('footer.ask_an_beauty_expert') }}</NuxtLinkLocale>
             </p>
             <p class="mb-2.5 text-xs">
-              <NuxtLinkLocale to="">{{ $t('footer.find_a_store') }}</NuxtLinkLocale>
+              <NuxtLinkLocale to="/find-a-store">{{ $t('footer.find_a_store') }}</NuxtLinkLocale>
             </p>
           </div>
           <!-- Info section -->

@@ -23,10 +23,9 @@
                   <h2 class="mt-2 mb-4 text-lg font-semibold text-white">{{ card.title }}</h2>
                   <span class="text-[9px] line-clamp-3 leading-loose text-gray-200">{{ card.content }}</span>
                   <div class="mt-4">
-                    <button
-                      class="text-sm font-bold text-white bg-transparent hover:bg-black hover:text-white px-5 py-2.5 rounded-md focus:outline-none focus:ring-2">
+                    <NuxtLinkLocale to="/blog" class="inline-block text-sm font-bold text-white bg-transparent hover:bg-black hover:text-white px-5 py-2.5 rounded-md focus:outline-none focus:ring-2">
                       {{ card.btn }}
-                    </button>
+                    </NuxtLinkLocale>
                   </div>
                 </div>
               </div>

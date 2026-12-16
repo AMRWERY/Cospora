@@ -412,5 +412,102 @@
     "loading": "Searching...",
     "results_for": "{n} results found for \"{q}\"",
     "no_results": "No products found for \"{q}\". Try a different word."
+  },
+  "blog": {
+    "title": "Blog",
+    "read_more": "Read more",
+    "back": "Back to blog",
+    "not_found": "We couldn't find that article."
+  },
+  "about": {
+    "title": "About Us",
+    "intro": "Cospora brings you beauty essentials you will love, from everyday makeup to fragrances and accessories, chosen with care.",
+    "team": "Meet the team",
+    "values": {
+      "quality": {
+        "title": "Quality first",
+        "text": "Every product is selected for quality, safety and performance."
+      },
+      "care": {
+        "title": "Made with care",
+        "text": "We care about your skin and about the planet."
+      },
+      "community": {
+        "title": "Community",
+        "text": "We listen to our customers and grow together."
+      }
+    },
+    "members": {
+      "one": {
+        "name": "Sara Hassan",
+        "role": "Founder & CEO"
+      },
+      "two": {
+        "name": "Omar Khaled",
+        "role": "Head of Products"
+      },
+      "three": {
+        "name": "Laila Ahmed",
+        "role": "Creative Director"
+      },
+      "four": {
+        "name": "Youssef Ali",
+        "role": "Customer Care"
+      }
+    }
+  },
+  "contact": {
+    "title": "Contact Us",
+    "intro": "Have a question or comment? Fill in the form and we will get back to you.",
+    "name": "Your name",
+    "email": "Your email",
+    "phone": "Your phone",
+    "message": "Your message",
+    "send": "Send message",
+    "sent": "Thank you! Your message has been received.",
+    "required": "This field is required.",
+    "invalid_email": "Please enter a valid email address.",
+    "address_title": "Address",
+    "address": "12 Tahrir Street, Downtown, Cairo, Egypt",
+    "reach_us": "Reach us",
+    "hours_title": "Opening hours",
+    "hours": "Saturday-Thursday 10am-10pm, Friday 2pm-10pm"
+  },
+  "faq": {
+    "title": "Help & FAQs",
+    "groups": {
+      "orders": "Orders",
+      "shipping": "Shipping",
+      "returns": "Returns"
+    }
+  },
+  "lookbook": {
+    "title": "Lookbook",
+    "intro": "Get inspired by our favourite looks and shop them in a click.",
+    "shop_look": "Shop the look",
+    "looks": {
+      "daily": {
+        "title": "Everyday Soft"
+      },
+      "evening": {
+        "title": "Evening Violet"
+      },
+      "bold": {
+        "title": "Bold Red"
+      },
+      "natural": {
+        "title": "Golden Natural"
+      },
+      "glam": {
+        "title": "Pink Glam"
+      },
+      "fresh": {
+        "title": "Fresh Mint"
+      }
+    }
+  },
+  "stores": {
+    "title": "Find a Store",
+    "directions": "Get directions"
   }
 }

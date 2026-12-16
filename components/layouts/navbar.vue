@@ -39,10 +39,10 @@
                   </ClientOnly>
 
                   <!-- Find A Store Section -->
-                  <span class="flex items-center space-s-2">
+                  <NuxtLinkLocale to="/find-a-store" class="flex items-center space-s-2">
                     <icon name="ep:location" size="30px" />
                     <p class="text-xs capitalize">{{ $t('layout.find_a_store') }}</p>
-                  </span>
+                  </NuxtLinkLocale>
                 </div>
                 <!-- Currency menu items -->
                 <transition enter-active-class="transition duration-100 ease-out"
@@ -225,7 +225,7 @@
           {{ $t('layout.sale') }}
         </span>
         <span class="absolute -inset-1.5" />
-        <NuxtLinkLocale to="" class="relative text-base font-bold cursor-pointer hover:underline hover:underline-offset-2">
+        <NuxtLinkLocale to="/lookbook" class="relative text-base font-bold cursor-pointer hover:underline hover:underline-offset-2">
           {{ $t('layout.fragrance') }}
         </NuxtLinkLocale>
       </div>
@@ -263,7 +263,7 @@
             <nested-menu />
 
             <NuxtLinkLocale to="" class="block px-4 text-sm">Fragrance</NuxtLinkLocale>
-            <NuxtLinkLocale to="" class="block px-4 text-sm">LookBook</NuxtLinkLocale>
+            <NuxtLinkLocale to="/lookbook" class="block px-4 text-sm">LookBook</NuxtLinkLocale>
             <NuxtLinkLocale to="" class="block px-4 text-sm">Brands</NuxtLinkLocale>
             <NuxtLinkLocale to="" class="block px-4 text-sm">Buy Theme</NuxtLinkLocale>
           </nav>
