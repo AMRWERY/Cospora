@@ -1,20 +1,24 @@
 <template>
   <div>
     <Transition name="fade" mode="out-in">
-    <ClientOnly v-if="isLoading" key="skeleton">
-      <skeleton-loader-main />
-    </ClientOnly>
+      <!-- real elements as roots: <Transition> cannot animate ClientOnly's placeholder node -->
+      <div v-if="isLoading" key="skeleton">
+        <ClientOnly>
+          <skeleton-loader-main />
+        </ClientOnly>
+      </div>
 
-    <ClientOnly v-else key="app">
-      <NuxtRouteAnnouncer />
-      <!-- <NuxtLoadingIndicator /> -->
-      <NuxtLayout>
-        <progress-bar />
-        <our-mail-list />
-        <NuxtPage />
-        <scroll-to-top />
-      </NuxtLayout>
-    </ClientOnly>
+      <div v-else key="app">
+        <ClientOnly>
+          <NuxtRouteAnnouncer />
+          <NuxtLayout>
+            <progress-bar />
+            <our-mail-list />
+            <NuxtPage />
+            <scroll-to-top />
+          </NuxtLayout>
+        </ClientOnly>
+      </div>
     </Transition>
   </div>
 </template>
