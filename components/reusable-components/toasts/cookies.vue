@@ -20,7 +20,7 @@
   </div>
 </template>
 
-<script setup>
+<script setup lang="ts">
 const showCookiesToast = ref(false);
 
 const acceptCookies = () => {

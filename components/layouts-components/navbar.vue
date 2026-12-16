@@ -32,7 +32,7 @@
                     <HeadlessMenuButton class="relative flex items-center text-sm">
                       <span class="sr-only">Open currency menu</span>
                       <span class="flex items-center space-s-2">
-                        <p class="text-xs">USD</p>
+                        <p class="text-xs">{{ prefs.currency }}</p>
                         <icon name="ep:arrow-down" size="15px" />
                       </span>
                     </HeadlessMenuButton>
@@ -51,41 +51,14 @@
                   leave-to-class="transform scale-95 opacity-0">
                   <HeadlessMenuItems
                     class="absolute z-10 w-32 py-1 mt-2 origin-top-right bg-white rounded-md shadow-lg start-0 ring-1 ring-black ring-opacity-5 focus:outline-none">
-                    <HeadlessMenuItem v-slot="{ active }">
-                      <nuxt-link to=""
-                        :class="[active ? 'bg-gray-100 underline' : '', 'block px-4 py-2 text-sm text-gray-700 cursor-pointer']">
+                    <HeadlessMenuItem v-for="c in CURRENCIES" :key="c.code" v-slot="{ active }">
+                      <button type="button" @click="prefs.setCurrency(c.code)"
+                        :class="[active ? 'bg-gray-100 underline' : '', 'block w-full text-start px-4 py-2 text-sm text-gray-700 cursor-pointer']">
                         <span class="flex items-center space-s-2">
-                          <icon name="flagpack:us" size="15px" />
-                          <p class="text-xs">USD</p>
+                          <icon :name="c.flag" size="15px" />
+                          <p class="text-xs">{{ c.code }}</p>
                         </span>
-                      </nuxt-link>
-                    </HeadlessMenuItem>
-                    <HeadlessMenuItem v-slot="{ active }">
-                      <nuxt-link to=""
-                        :class="[active ? 'bg-gray-100 underline' : '', 'block px-4 py-2 text-sm text-gray-700 cursor-pointer']">
-                        <span class="flex items-center space-s-2">
-                          <icon name="flag:eu-4x3" size="15px" />
-                          <p class="text-xs">EUR</p>
-                        </span>
-                      </nuxt-link>
-                    </HeadlessMenuItem>
-                    <HeadlessMenuItem v-slot="{ active }">
-                      <nuxt-link to=""
-                        :class="[active ? 'bg-gray-100 underline' : '', 'block px-4 py-2 text-sm text-gray-700 cursor-pointer']">
-                        <span class="flex items-center space-s-2">
-                          <icon name="flag:gb-4x3" size="15px" />
-                          <p class="text-xs">GBP</p>
-                        </span>
-                      </nuxt-link>
-                    </HeadlessMenuItem>
-                    <HeadlessMenuItem v-slot="{ active }">
-                      <nuxt-link to=""
-                        :class="[active ? 'bg-gray-100 underline' : '', 'block px-4 py-2 text-sm text-gray-700 cursor-pointer']">
-                        <span class="flex items-center space-s-2">
-                          <icon name="flag:ro-4x3" size="15px" />
-                          <p class="text-xs">CHF</p>
-                        </span>
-                      </nuxt-link>
+                      </button>
                     </HeadlessMenuItem>
                   </HeadlessMenuItems>
                 </transition>
@@ -311,7 +284,9 @@
   </div>
 </template>
 
-<script setup>
+<script setup lang="ts">
+import { CURRENCIES } from '~/data/currencies'
+const prefs = usePreferencesStore()
 import { changeLocale } from '@formkit/vue'
 import { useCartStore } from '@/stores/cartStore';
 

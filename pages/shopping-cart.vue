@@ -35,9 +35,9 @@
                       <nuxt-link to="" class="text-base font-medium text-gray-900 hover:underline dark:text-white">{{
                         item.title }}</nuxt-link>
                       <div class="flex justify-center text-end md:order-4 md:w-32 space-s-2 ms-auto">
-                        <p class="text-base font-bold text-gray-900 dark:text-white">${{ item.price }}</p>
+                        <p class="text-base font-bold text-gray-900 dark:text-white">{{ format(item.price) }}</p>
                         <p class="mt-0.5 text-sm text-gray-400 line-through dark:text-white" v-if="item.originalPrice">
-                          ${{ item.originalPrice }}</p>
+                          {{ format(item.originalPrice) }}</p>
                       </div>
                     </div>
 
@@ -105,7 +105,7 @@
               class="p-4 space-y-4 bg-white border border-gray-200 rounded-lg shadow-sm dark:border-gray-700 dark:bg-gray-800 sm:p-6">
               <div class="text-center">
                 <p class="text-xl font-semibold text-gray-900 dark:text-white">{{ $t('cart.subtotal') }}</p>
-                <span class="text-xl font-semibold text-gray-900 dark:text-white">${{ totalAmount }}</span>
+                <span class="text-xl font-semibold text-gray-900 dark:text-white">{{ format(totalAmount) }}</span>
               </div>
               <div class="inline-flex items-center">
                 <span
@@ -171,7 +171,8 @@
   </div>
 </template>
 
-<script setup>
+<script setup lang="ts">
+const { format } = useCurrency()
 import { useCartStore } from '@/stores/cartStore';
 import dataBase from '@/assets/countries.json';
 

@@ -74,7 +74,7 @@
   </div>
 </template>
 
-<script setup>
+<script setup lang="ts">
 const checkoutStore = useCheckoutStore();
 const userStore = useUserStore();
 const productStore = useNewProductsStoreStore();

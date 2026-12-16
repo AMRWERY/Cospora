@@ -8,11 +8,12 @@
         </main>
       </div>
       <Footer />
+      <cookie-banner />
     </div>
   </div>
 </template>
 
-<script setup>
+<script setup lang="ts">
 const { locale } = useI18n();
 
 const isRTL = computed(() => {

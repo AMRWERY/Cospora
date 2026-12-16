@@ -123,7 +123,7 @@
     </div>
 </template>
 
-<script setup>
+<script setup lang="ts">
 const { t } = useI18n();
 
 const cards = computed(() => [

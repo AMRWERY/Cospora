@@ -36,7 +36,7 @@
   </div>
 </template>
 
-<script setup>
+<script setup lang="ts">
 const alphabet = [...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'];
 const extendedAlphabet = ['All', ...alphabet, '#'];
 

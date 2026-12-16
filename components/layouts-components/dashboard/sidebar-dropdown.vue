@@ -16,7 +16,7 @@
   </div>
 </template>
 
-<script setup>
+<script setup lang="ts">
 const sidebarStore = useSidebarStore()
 
 const props = defineProps(['items', 'page'])

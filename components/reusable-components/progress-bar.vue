@@ -5,7 +5,7 @@
   </div>
 </template>
 
-<script setup>
+<script setup lang="ts">
 const progress = ref(0);
 const isLoading = ref(false);
 

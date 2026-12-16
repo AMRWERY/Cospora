@@ -42,7 +42,7 @@
   </div>
 </template>
 
-<script setup>
+<script setup lang="ts">
 import { changeLocale } from '@formkit/vue'
 
 const { toggleSidebar } = useSidebarStore()

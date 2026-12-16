@@ -73,9 +73,8 @@
                 </div>
                 <p class="inline-flex items-center text-2xl font-semibold text-gray-700 dark:text-gray-400">
                   <span class="text-gray-500 line-through dark:text-gray-400"
-                    v-if="store.selectedProduct?.originalPrice">${{
-                      store.selectedProduct?.originalPrice }}</span>
-                  <span class="text-red-600 ms-3">${{ store.selectedProduct?.price }}</span>
+                    v-if="store.selectedProduct?.originalPrice">{{ format(store.selectedProduct?.originalPrice) }}</span>
+                  <span class="text-red-600 ms-3">{{ format(store.selectedProduct?.price) }}</span>
                   <span class="px-2 py-1 text-sm text-white bg-red-500 ms-3" v-if="store.selectedProduct?.discount">-{{
                     store.selectedProduct?.discount }}%</span>
                 </p>
@@ -167,7 +166,7 @@
               </div>
 
               <div class="mb-6">
-                <p class="text-xs">Subtotal: <span class="font-semibold">${{ store.selectedProduct?.price }}</span></p>
+                <p class="text-xs">Subtotal: <span class="font-semibold">{{ format(store.selectedProduct?.price) }}</span></p>
               </div>
 
               <div class="flex flex-wrap items-center gap-4 mb-6">
@@ -193,7 +192,8 @@
   </div>
 </template>
 
-<script setup>
+<script setup lang="ts">
+const { format } = useCurrency()
 const config = {
   itemsToShow: 4,
   wrapAround: true,

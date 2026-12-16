@@ -51,9 +51,8 @@
                 </nuxt-link>
                 <div class="flex flex-col items-center justify-between mt-2 mb-5 font-semibold text-center ms-1">
                   <p>
-                    <span class="text-gray-500 line-through dark:text-gray-400 me-1" v-if="item.originalPrice">${{
-                      formatPrice(item.originalPrice) }}</span>
-                    <span class="text-sm text-red-700">${{ formatPrice(item.price) }}</span>
+                    <span class="text-gray-500 line-through dark:text-gray-400 me-1" v-if="item.originalPrice">{{ format(item.originalPrice) }}</span>
+                    <span class="text-sm text-red-700">{{ format(item.price) }}</span>
                   </p>
                 </div>
               </div>
@@ -83,7 +82,7 @@
   </div>
 </template>
 
-<script setup>
+<script setup lang="ts">
 const config = {
   itemsToShow: 4,
   wrapAround: true,
@@ -116,7 +115,7 @@ const toastType = ref('');
 const toastIcon = ref('')
 
 // price mask / formatPrice composables
-const { formatPrice } = useFormatPrice();
+const { format } = useCurrency();
 
 const store = useNewProductsStoreStore();
 const wishlistStore = useWishlistStore();

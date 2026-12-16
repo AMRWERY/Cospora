@@ -61,7 +61,7 @@
   </div>
 </template>
 
-<script setup>
+<script setup lang="ts">
 import { useCategoriesStore } from '@/stores/categoriesStore';
 
 const store = useCategoriesStore();

@@ -415,7 +415,7 @@
   </div>
 </template>
 
-<script setup>
+<script setup lang="ts">
 const sortPagesOptions = [
   { name: '12', route: '', current: true },
   { name: '16', route: '', current: false },

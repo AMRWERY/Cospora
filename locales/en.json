@@ -348,5 +348,10 @@
     "product_added_successfully": "Product added successfully!",
     "something_went_wrong_please_try_again": "Something went wrong. Please try again.",
     "order_status_updated": "Order status Updated"
+  },
+  "cookie": {
+    "message": "We use cookies to improve your shopping experience. By continuing you agree to our use of cookies.",
+    "accept": "Accept Cookies",
+    "privacy": "Privacy Policy"
   }
 }

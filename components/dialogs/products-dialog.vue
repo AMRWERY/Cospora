@@ -241,7 +241,7 @@
   </div>
 </template>
 
-<script setup>
+<script setup lang="ts">
 import { useWishlistStore } from '@/stores/wishlistStore';
 import { useCartStore } from '@/stores/cartStore';
 

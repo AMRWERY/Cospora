@@ -74,7 +74,7 @@ export default defineNuxtConfig({
   },
   formkit: {
     autoImport: true,
-    configFile: "./formkit.config.js",
+    configFile: "./formkit.config.ts",
   },
   headlessui: {
     prefix: "Headless",
@@ -83,7 +83,7 @@ export default defineNuxtConfig({
     prefix: "MyPrefix",
   },
   i18n: {
-    vueI18n: "./i18n.config.js",
+    vueI18n: "./i18n.config.ts",
   },
   css: ["~/assets/css/main.css"],
   components: [

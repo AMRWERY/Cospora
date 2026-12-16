@@ -113,7 +113,7 @@
   </div>
 </template>
 
-<script setup>
+<script setup lang="ts">
 import { useUserStore } from "@/stores/usersStore";
 
 const userStore = useUserStore();

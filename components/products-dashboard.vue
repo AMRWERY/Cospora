@@ -111,7 +111,7 @@
   </div>
 </template>
 
-<script setup>
+<script setup lang="ts">
 const store = useNewProductsStoreStore();
 const productStore = useProductsStore()
 const currentPage = ref(1);

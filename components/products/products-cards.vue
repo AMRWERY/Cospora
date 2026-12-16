@@ -40,9 +40,8 @@
             <p>
               <span class="text-sm text-gray-400 me-2" v-if="card.discount">{{ card.discount
                 }}%</span>
-              <span class="text-sm text-gray-400 line-through me-2" v-if="card.originalPrice">${{ card.originalPrice
-                }}</span>
-              <span class="text-sm text-red-700">${{ card.price }}</span>
+              <span class="text-sm text-gray-400 line-through me-2" v-if="card.originalPrice">{{ format(card.originalPrice) }}</span>
+              <span class="text-sm text-red-700">{{ format(card.price) }}</span>
             </p>
           </div>
 
@@ -86,9 +85,8 @@
             <div class="flex flex-col items-center justify-between mt-2 mb-5 font-semibold text-center">
               <p>
                 <span class="text-sm text-gray-400 me-2" v-if="card.discount">{{ card.discount }}%</span>
-                <span class="text-sm text-gray-400 line-through me-2" v-if="card.originalPrice">${{ card.originalPrice
-                  }}</span>
-                <span class="text-sm text-red-700">${{ card.price }}</span>
+                <span class="text-sm text-gray-400 line-through me-2" v-if="card.originalPrice">{{ format(card.originalPrice) }}</span>
+                <span class="text-sm text-red-700">{{ format(card.price) }}</span>
               </p>
             </div>
           </div>
@@ -130,7 +128,8 @@
   </div>
 </template>
 
-<script setup>
+<script setup lang="ts">
+const { format } = useCurrency()
 const store = useNewProductsStoreStore();
 
 onMounted(() => {

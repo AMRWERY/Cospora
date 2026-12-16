@@ -75,7 +75,7 @@
   </div>
 </template>
 
-<script setup>
+<script setup lang="ts">
 const isOpen = ref(false);
 
 onMounted(() => {

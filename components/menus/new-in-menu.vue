@@ -58,7 +58,7 @@
   </div>
 </template>
 
-<script setup>
+<script setup lang="ts">
 onMounted(async () => {
   const { Dropdown, initTWE } = await import("tw-elements");
   initTWE({ Dropdown });

@@ -42,7 +42,7 @@
   </div>
 </template>
 
-<script setup>
+<script setup lang="ts">
 const config = {
   itemsToShow: 1,
   wrapAround: true,

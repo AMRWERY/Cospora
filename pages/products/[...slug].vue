@@ -163,7 +163,7 @@
   </div>
 </template>
 
-<script setup>
+<script setup lang="ts">
 import { useProductsStore } from '@/stores/productsStore';
 
 const route = useRoute();

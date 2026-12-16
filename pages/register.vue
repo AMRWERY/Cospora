@@ -66,7 +66,7 @@
   </div>
 </template>
 
-<script setup>
+<script setup lang="ts">
 const store = useAuthStore()
 const loading = ref(false);
 const errorMessage = ref('');
