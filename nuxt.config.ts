@@ -1,4 +1,9 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
+import { fileURLToPath } from "node:url";
+
+// absolute page path (the i18n module cannot resolve the ~ alias in pages:extend)
+const page = (file: string) => fileURLToPath(new URL(`./pages/${file}`, import.meta.url));
+
 export default defineNuxtConfig({
   compatibilityDate: "2024-04-03",
   devtools: { enabled: true },
@@ -20,12 +25,12 @@ export default defineNuxtConfig({
         pages.push({
           name: route,
           path: `/${route}/:id`,
-          file: "~/pages/collections/[...slug].vue",
+          file: page("collections/[...slug].vue"),
         });
         pages.push({
           name: `${route}-detail`,
           path: `/${route}/details/:id`,
-          file: "~/pages/collections/[id].vue",
+          file: page("collections/[id].vue"),
         });
       }
 
@@ -34,12 +39,12 @@ export default defineNuxtConfig({
         pages.push({
           name: router,
           path: "/products/add-products",
-          file: "~/pages/products/[...slug].vue",
+          file: page("products/[...slug].vue"),
         });
         pages.push({
           name: router,
           path: "/products/edit-product/:id",
-          file: "~/pages/products/[...slug].vue",
+          file: page("products/[...slug].vue"),
         });
       }
     },
@@ -84,6 +89,18 @@ export default defineNuxtConfig({
   },
   i18n: {
     vueI18n: "./i18n.config.ts",
+    locales: [
+      { code: "en", language: "en-US", name: "English", dir: "ltr" },
+      { code: "ar", language: "ar-EG", name: "العربية", dir: "rtl" },
+    ],
+    defaultLocale: "en",
+    // always show the locale in the URL: /en/... and /ar/...
+    strategy: "prefix",
+    detectBrowserLanguage: {
+      useCookie: true,
+      cookieKey: "i18n_redirected",
+      redirectOn: "all",
+    },
   },
   css: ["~/assets/css/main.css"],
   components: [

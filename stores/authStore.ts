@@ -149,6 +149,7 @@ export const useAuthStore = defineStore("auth", {
     //sign up & sign in with google
     signUpWithGoogle() {
       const router = useRouter();
+      const localePath = useLocalePath();
       const provider = new GoogleAuthProvider();
       signInWithPopup(getAuth(), provider).then((result) => {
         const user = result.user;
@@ -169,12 +170,13 @@ export const useAuthStore = defineStore("auth", {
         setTimeout(() => {
           location.reload();
         }, 500);
-        router.replace("/");
+        router.replace(localePath("/"));
       });
     },
 
     signInWithGoogle() {
       const router = useRouter();
+      const localePath = useLocalePath();
       const provider = new GoogleAuthProvider();
       signInWithPopup(getAuth(), provider).then((result) => {
         const user = result.user;
@@ -195,7 +197,7 @@ export const useAuthStore = defineStore("auth", {
           location.reload();
         }, 500);
         // console.log(user);
-        router.replace("/");
+        router.replace(localePath("/"));
       });
     },
 

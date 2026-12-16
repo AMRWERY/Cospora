@@ -34,7 +34,8 @@ const { t } = useI18n()
 const store = useAuthStore()
 const loading = ref(false);
 const errorMessage = ref('');
-const router = useRouter()
+const router = useRouter();
+const localePath = useLocalePath();
 
 const data = ref({
   email: '',
@@ -48,7 +49,7 @@ const signIn = async () => {
       email: data.value.email,
       password: data.value.password,
     });
-    router.replace('/dashboard');
+    router.replace(localePath("/dashboard"));
   } catch (error) {
     // console.error("Login failed:", error);
     errorMessage.value = t('form.login_failed_please_check_your_information_and_try_again');

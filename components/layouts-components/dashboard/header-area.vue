@@ -13,29 +13,27 @@
         </div>
 
         <div class="flex ms-auto">
-          <nuxt-link class="me-4 text-neutral-600 dark:text-white" to="" role="button" v-if="isRTL"
-            @click="updateLocale('en'); changeLocale('en')">
+          <NuxtLinkLocale class="me-4 text-neutral-600 dark:text-white" :to="switchLocalePath('en')" role="button" v-if="isRTL">
             <span class="[&>svg]:w-5">
               En
             </span>
-          </nuxt-link>
-          <nuxt-link class="me-4 text-neutral-600 dark:text-white" to="" role="button" v-else
-            @click="updateLocale('ar'); changeLocale('ar')">
+          </NuxtLinkLocale>
+          <NuxtLinkLocale class="me-4 text-neutral-600 dark:text-white" :to="switchLocalePath('ar')" role="button" v-else>
             <span class="[&>svg]:w-5">
               العربية
             </span>
-          </nuxt-link>
+          </NuxtLinkLocale>
 
-          <nuxt-link to="/" type="button" class="relative hidden text-gray-700 rounded-full sm:flex"
+          <NuxtLinkLocale to="/" type="button" class="relative hidden text-gray-700 rounded-full sm:flex"
             data-twe-toggle="tooltip" data-twe-placement="bottom" :title="$t('tooltip.back_to_home')"
             v-if="store.isUserAuthenticated">
             <span class="absolute -inset-1.5" />
             <span class="sr-only">Back to Home Page</span>
             <icon name="ph:house-line-bold" />
-          </nuxt-link>
+          </NuxtLinkLocale>
 
-          <nuxt-link to="/admin-login" v-if="!store.isUserAuthenticated" class="text-neutral-600 dark:text-white">{{
-            $t('form.login') }}</nuxt-link>
+          <NuxtLinkLocale to="/admin-login" v-if="!store.isUserAuthenticated" class="text-neutral-600 dark:text-white">{{
+            $t('form.login') }}</NuxtLinkLocale>
         </div>
       </div>
     </header>
@@ -47,29 +45,11 @@ import { changeLocale } from '@formkit/vue'
 
 const { toggleSidebar } = useSidebarStore()
 
-const { locale, setLocale } = useI18n();
-const isRTL = ref(false);
-
-const updateLocale = (value) => {
-  setLocale(value);
-  changeLocale(value);
-  sessionStorage.setItem('locale', value);
-  isRTL.value = value === 'ar';
-  setTimeout(() => {
-    location.reload();
-  }, 1000);
-};
-
-onMounted(() => {
-  const storedLocale = sessionStorage.getItem('locale') || 'en';
-  setLocale(storedLocale);
-  changeLocale(storedLocale);
-  isRTL.value = storedLocale === 'ar';
-});
-
-watch(locale, (newVal) => {
-  isRTL.value = newVal === 'ar';
-});
+const { locale } = useI18n();
+const switchLocalePath = useSwitchLocalePath();
+const isRTL = computed(() => locale.value === 'ar');
+// keep FormKit's locale in sync with the locale in the URL
+watch(locale, (value) => changeLocale(value), { immediate: true });
 
 // const { locale, setLocale } = useI18n();
 

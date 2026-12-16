@@ -10,9 +10,9 @@
             }" ref="target">
             <!-- SIDEBAR HEADER -->
             <div class="flex items-center justify-between gap-3 px-6 py-[1.375rem] lg:py-6.5">
-                <nuxt-link to="/dashboard" ref="el">
+                <NuxtLinkLocale to="/dashboard" ref="el">
                     <p class="text-3xl font-semibold text-white capitalize opacity-100 max-h-7">Cospora</p>
-                </nuxt-link>
+                </NuxtLinkLocale>
 
                 <button class="block lg:hidden" @click="sidebarStore.isSidebarOpen = false">
                     <icon name="ic:baseline-arrow-back-ios-new" class="w-5 h-5 mt-2 text-white fill-current" />
@@ -35,10 +35,10 @@
                 <!-- Sidebar Menu -->
             </div>
             <div class="px-6 pb-6 mt-auto">
-                <nuxt-link type="button" to="/admin-login" @click="logout"
+                <NuxtLinkLocale type="button" to="/admin-login" @click="logout"
                     class="block py-2 text-center text-white transition-all duration-300 bg-transparent border-2 border-white rounded-md hover:bg-white hover:text-black">
                     {{ $t('btn.logout') }}
-                </nuxt-link>
+                </NuxtLinkLocale>
             </div>
         </aside>
 

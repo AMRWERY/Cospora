@@ -28,17 +28,20 @@
 
 <script setup lang="ts">
 const route = useRoute();
+const getRouteBaseName = useRouteBaseName();
+// route name without the i18n locale suffix (e.g. "shopping-cart___en" -> "shopping-cart")
+const baseName = computed(() => getRouteBaseName(route) ?? "");
 
 const itemName = computed(() => {
   if (route.meta && route.meta.itemName) {
     return route.meta.itemName;
   }
-  if (route.name) {
-    return route.name
+  if (baseName.value) {
+    return baseName.value
       .replace(/-/g, ' ')
       .replace(/\b\w/g, (char) => char.toLowerCase());
   }
-  const pathSegments = route.path.split('/');
+  const pathSegments = route.path.split('/').filter(Boolean).slice(1); // drop the locale prefix
   return pathSegments[pathSegments.length - 1] || 'Unknown';
 });
 

@@ -6,7 +6,7 @@
 
         <div v-for="product in products" :key="product"
           class="p-3 space-y-6 overflow-hidden bg-white border border-gray-200 rounded-lg shadow-sm dark:border-gray-700 dark:bg-gray-800">
-          <nuxt-link to="" class="relative flex overflow-hidden rounded group">
+          <NuxtLinkLocale to="" class="relative flex overflow-hidden rounded group">
             <div class="relative mx-auto h-44 w-44">
               <img class="absolute top-0 object-cover transition-all duration-500 ease-in-out end-0 h-44 w-44"
                 :src="product.imgOne" />
@@ -18,11 +18,11 @@
               <p v-if="product.sale" class="px-2 py-1 text-white bg-red-500 rounded">Sale</p>
               <p class="px-2 py-1 mt-1 text-white bg-black rounded" v-if="product.new">New</p>
             </div>
-          </nuxt-link>
+          </NuxtLinkLocale>
           <div>
-            <nuxt-link to=""
+            <NuxtLinkLocale to=""
               class="text-lg font-semibold leading-tight text-gray-900 hover:underline dark:text-white">{{ product.title
-              }}</nuxt-link>
+              }}</NuxtLinkLocale>
             <p class="mt-2 text-base font-normal text-gray-500 dark:text-gray-400">
               {{ product.subtitle }}
             </p>

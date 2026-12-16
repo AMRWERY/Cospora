@@ -67,8 +67,8 @@
 
             <!-- Middle Section - Cospora -->
             <div class="flex justify-center flex-1">
-              <nuxt-link to="/" class="text-3xl font-semibold capitalize opacity-100 max-h-7"
-                ref="el">Cospora</nuxt-link>
+              <NuxtLinkLocale to="/" class="text-3xl font-semibold capitalize opacity-100 max-h-7"
+                ref="el">Cospora</NuxtLinkLocale>
             </div>
 
             <!-- Right Section - Notifications & Profile -->
@@ -89,33 +89,33 @@
                   <HeadlessMenuItems
                     class="absolute z-10 w-48 py-1 mt-2 origin-top-right bg-white rounded-md shadow-lg end-0 ring-1 ring-black/5 focus:outline-none">
                     <HeadlessMenuItem v-slot="{ active }">
-                      <nuxt-link to="/profile"
+                      <NuxtLinkLocale to="/profile"
                         :class="[active ? 'bg-gray-100 outline-none' : '', 'flex items-center px-4 py-2 text-sm text-gray-700 cursor-pointer space-s-4']">
                         <icon name="dashicons:admin-users" class="w-5 h-5 text-grey-700" />
                         <span>{{ $t('layout.your_profile') }}</span>
-                      </nuxt-link>
+                      </NuxtLinkLocale>
                     </HeadlessMenuItem>
                     <HeadlessMenuItem v-slot="{ active }"
                       v-if="store.isUserAuthenticated && userEmail === 'admin@cospora.com'">
-                      <nuxt-link to="/dashboard"
+                      <NuxtLinkLocale to="/dashboard"
                         :class="[active ? 'bg-gray-100 outline-none' : '', 'flex items-center px-4 py-2 text-sm text-gray-700 cursor-pointer space-s-4']">
                         <icon name="heroicons-solid:presentation-chart-line" class="w-5 h-5 text-grey-700" />
                         <span>{{ $t('layout.dashboard') }}</span>
-                      </nuxt-link>
+                      </NuxtLinkLocale>
                     </HeadlessMenuItem>
                     <HeadlessMenuItem v-slot="{ active }">
-                      <nuxt-link to="/order-summary"
+                      <NuxtLinkLocale to="/order-summary"
                         :class="[active ? 'bg-gray-100 outline-none' : '', 'flex items-center px-4 py-2 text-sm text-gray-700 cursor-pointer space-s-4']">
                         <icon name="material-symbols-light:list-alt" class="w-5 h-5 text-grey-700" />
                         <span>{{ $t('layout.order_summary') }}</span>
-                      </nuxt-link>
+                      </NuxtLinkLocale>
                     </HeadlessMenuItem>
                     <HeadlessMenuItem v-slot="{ active }">
-                      <nuxt-link to="" @click="logout"
+                      <NuxtLinkLocale to="" @click="logout"
                         :class="[active ? 'bg-gray-100 outline-none' : '', 'flex items-center px-4 py-2 text-sm text-gray-700 cursor-pointer space-s-4']">
                         <icon name="mdi:logout" class="w-5 h-5 text-grey-700" />
                         <span>{{ $t('btn.logout') }}</span>
-                      </nuxt-link>
+                      </NuxtLinkLocale>
                     </HeadlessMenuItem>
                   </HeadlessMenuItems>
                 </transition>
@@ -150,13 +150,13 @@
               </HeadlessMenu>
 
               <ClientOnly>
-                <nuxt-link to="/wishlist" type="button" class="relative hidden mt-1 text-gray-700 rounded-full sm:flex"
+                <NuxtLinkLocale to="/wishlist" type="button" class="relative hidden mt-1 text-gray-700 rounded-full sm:flex"
                   data-twe-toggle="tooltip" data-twe-placement="bottom" :title="$t('tooltip.your_wishlist')"
                   v-if="store.isUserAuthenticated">
                   <span class="absolute -inset-1.5" />
                   <span class="sr-only">View wishlist</span>
                   <icon name="clarity:heart-line" size="26px" />
-                </nuxt-link>
+                </NuxtLinkLocale>
               </ClientOnly>
 
               <HeadlessMenu as="div" class="relative ms-3" v-if="store.isUserAuthenticated">
@@ -193,18 +193,16 @@
               </HeadlessMenu>
 
               <!-- Toggle Language -->
-              <nuxt-link class="me-4 text-neutral-600 dark:text-white" to="" role="button" v-if="isRTL"
-                @click="updateLocale('en'); changeLocale('en')">
+              <NuxtLinkLocale class="me-4 text-neutral-600 dark:text-white" :to="switchLocalePath('en')" role="button" v-if="isRTL">
                 <span class="[&>svg]:w-5">
                   En
                 </span>
-              </nuxt-link>
-              <nuxt-link class="me-4 text-neutral-600 dark:text-white" to="" role="button" v-else
-                @click="updateLocale('ar'); changeLocale('ar')">
+              </NuxtLinkLocale>
+              <NuxtLinkLocale class="me-4 text-neutral-600 dark:text-white" :to="switchLocalePath('ar')" role="button" v-else>
                 <span class="[&>svg]:w-5">
                   العربية
                 </span>
-              </nuxt-link>
+              </NuxtLinkLocale>
             </div>
           </div>
         </div>
@@ -233,9 +231,9 @@
           {{ $t('layout.sale') }}
         </span>
         <span class="absolute -inset-1.5" />
-        <nuxt-link to="" class="relative text-base font-bold cursor-pointer hover:underline hover:underline-offset-2">
+        <NuxtLinkLocale to="" class="relative text-base font-bold cursor-pointer hover:underline hover:underline-offset-2">
           {{ $t('layout.fragrance') }}
-        </nuxt-link>
+        </NuxtLinkLocale>
       </div>
       <div class="relative">
         <span
@@ -243,9 +241,9 @@
           {{ $t('layout.hot') }}
         </span>
         <span class="absolute -inset-1.5" />
-        <nuxt-link to="" class="relative text-base font-bold cursor-pointer hover:underline hover:underline-offset-2">
+        <NuxtLinkLocale to="" class="relative text-base font-bold cursor-pointer hover:underline hover:underline-offset-2">
           {{ $t('layout.lookbook') }}
-        </nuxt-link>
+        </NuxtLinkLocale>
       </div>
       <div class="relative">
         <span
@@ -253,13 +251,13 @@
           {{ $t('layout.new') }}
         </span>
         <span class="absolute -inset-1.5" />
-        <nuxt-link to="/brands"
+        <NuxtLinkLocale to="/brands"
           class="relative text-base font-bold cursor-pointer hover:underline hover:underline-offset-2">
           {{ $t('layout.brands') }}
-        </nuxt-link>
+        </NuxtLinkLocale>
       </div>
-      <nuxt-link to="" class="text-base font-bold cursor-pointer hover:underline hover:underline-offset-2">{{
-        $t('layout.buy_theme') }}</nuxt-link>
+      <NuxtLinkLocale to="" class="text-base font-bold cursor-pointer hover:underline hover:underline-offset-2">{{
+        $t('layout.buy_theme') }}</NuxtLinkLocale>
     </nav>
 
     <transition name="sidebar-transition" @before-enter="beforeEnter" @enter="enter" @leave="leave">
@@ -270,10 +268,10 @@
             <!-- nested-menu component-->
             <nested-menu />
 
-            <nuxt-link to="" class="block px-4 text-sm">Fragrance</nuxt-link>
-            <nuxt-link to="" class="block px-4 text-sm">LookBook</nuxt-link>
-            <nuxt-link to="" class="block px-4 text-sm">Brands</nuxt-link>
-            <nuxt-link to="" class="block px-4 text-sm">Buy Theme</nuxt-link>
+            <NuxtLinkLocale to="" class="block px-4 text-sm">Fragrance</NuxtLinkLocale>
+            <NuxtLinkLocale to="" class="block px-4 text-sm">LookBook</NuxtLinkLocale>
+            <NuxtLinkLocale to="" class="block px-4 text-sm">Brands</NuxtLinkLocale>
+            <NuxtLinkLocale to="" class="block px-4 text-sm">Buy Theme</NuxtLinkLocale>
           </nav>
         </div>
       </div>
@@ -330,29 +328,11 @@ const leave = (el, done) => {
 //rotate logo composable
 const { el } = useAnimateRotation();
 
-const { locale, setLocale } = useI18n();
-const isRTL = ref(false);
-
-const updateLocale = (value) => {
-  setLocale(value);
-  changeLocale(value);
-  sessionStorage.setItem('locale', value);
-  isRTL.value = value === 'ar';
-  setTimeout(() => {
-    location.reload();
-  }, 1000);
-};
-
-onMounted(() => {
-  const storedLocale = sessionStorage.getItem('locale') || 'en';
-  setLocale(storedLocale);
-  changeLocale(storedLocale);
-  isRTL.value = storedLocale === 'ar';
-});
-
-watch(locale, (newVal) => {
-  isRTL.value = newVal === 'ar';
-});
+const { locale } = useI18n();
+const switchLocalePath = useSwitchLocalePath();
+const isRTL = computed(() => locale.value === 'ar');
+// keep FormKit's locale in sync with the locale in the URL
+watch(locale, (value) => changeLocale(value), { immediate: true });
 
 // const { locale, setLocale } = useI18n();
 

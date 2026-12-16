@@ -4,7 +4,7 @@
       <p class="text-3xl font-bold text-center">Recently Viewed Products</p>
       <div class="grid grid-cols-1 mt-6 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4 xl:gap-x-8">
         <div class="relative group" v-for="(card, index) in products" :key="card">
-          <nuxt-link class="relative flex mx-3 mt-3 overflow-hidden h-60 rounded-xl" to="">
+          <NuxtLinkLocale class="relative flex mx-3 mt-3 overflow-hidden h-60 rounded-xl" to="">
             <div class="relative w-full h-full">
               <img class="absolute top-0 end-0 object-cover w-full h-full transition-all duration-500 ease-in-out"
                 :src="card.imgOne" />
@@ -16,7 +16,7 @@
               <p v-if="card.sale" class="px-2 py-1 text-white bg-red-500 rounded">Sale</p>
               <p class="px-2 py-1 mt-1 text-white bg-black rounded" v-if="card.new">New</p>
             </div>
-          </nuxt-link>
+          </NuxtLinkLocale>
 
           <div class="transition-opacity opacity-0 group-hover:opacity-100">
             <button type="button" class="absolute z-10 mt-5 rounded-full top-2 end-5"
@@ -37,12 +37,12 @@
           </div>
 
           <div class="px-5 pb-5 mt-4">
-            <nuxt-link to="">
+            <NuxtLinkLocale to="">
               <h5 class="text-xs font-bold tracking-tight capitalize text-slate-900">
                 {{ card.title }}
               </h5>
               <p>{{ card.subtitle }}</p>
-            </nuxt-link>
+            </NuxtLinkLocale>
             <div class="flex flex-col items-center justify-between mt-2 mb-5 font-semibold text-center">
               <p>
                 <span class="me-2 text-sm text-gray-400 line-through" v-if="card.discount">${{ card.discount }}</span>

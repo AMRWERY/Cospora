@@ -3,7 +3,7 @@
     <!-- grid cards -->
     <div class="grid grid-cols-1 mt-6 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3 xl:gap-x-8" v-if="view === 'grid'">
       <div class="relative group" v-for="(card, index) in paginatedProducts" :key="card.id">
-        <nuxt-link class="relative flex mx-3 mt-3 overflow-hidden h-60 rounded-xl"
+        <NuxtLinkLocale class="relative flex mx-3 mt-3 overflow-hidden h-60 rounded-xl"
           :to="`/accessories/details/${card.id}`">
           <div class="relative w-full h-full">
             <img class="absolute top-0 object-cover w-full h-full transition-all duration-500 ease-in-out end-0"
@@ -15,7 +15,7 @@
           <div class="absolute top-2 start-2">
             <product-badges :product="card" />
           </div>
-        </nuxt-link>
+        </NuxtLinkLocale>
         <div class="transition-opacity opacity-0 group-hover:opacity-100">
           <button type="button" class="absolute z-10 mt-5 rounded-full top-2 end-5" @click.stop="toggleWishlist(card)">
             <icon :name="isInWishlist(card.id) ? 'heroicons-solid:heart' : 'heroicons-outline:heart'" class="w-5 h-5"
@@ -29,12 +29,12 @@
         </div>
 
         <div class="px-5 pb-5 mt-4">
-          <nuxt-link to="">
+          <NuxtLinkLocale to="">
             <h5 class="text-sm font-bold tracking-tight text-center capitalize truncate text-slate-900">
               {{ card.title }}
             </h5>
             <p class="text-xs truncate">{{ card.subtitle }}</p>
-          </nuxt-link>
+          </NuxtLinkLocale>
           <div class="flex flex-col items-center justify-between mt-2 mb-5 font-semibold text-center">
             <p>
               <span class="text-sm text-gray-400 me-2" v-if="card.discount">{{ card.discount
@@ -60,7 +60,7 @@
     <div class="mb-10 gap-y-10" v-for="(card, index) in paginatedProducts" :key="card.id" v-if="view === 'table'">
       <div class="flex flex-wrap max-w-full overflow-hidden bg-white rounded-lg shadow-lg">
 
-        <nuxt-link class="relative flex w-full mx-3 mt-3 overflow-hidden sm:w-1/2 md:w-1/4 h-60 rounded-xl group"
+        <NuxtLinkLocale class="relative flex w-full mx-3 mt-3 overflow-hidden sm:w-1/2 md:w-1/4 h-60 rounded-xl group"
           :to="`/accessories/details/${card.id}`">
           <div class="relative w-full h-full">
             <img
@@ -73,7 +73,7 @@
           <div class="absolute px-2 py-1 text-xs text-white bg-opacity-50 top-2 start-2">
             <product-badges :product="card" />
           </div>
-        </nuxt-link>
+        </NuxtLinkLocale>
 
         <div class="w-full p-4 sm:w-1/2 md:w-3/4">
           <h1 class="text-lg font-bold text-gray-900">{{ card.title }}</h1>

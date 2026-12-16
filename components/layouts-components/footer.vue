@@ -10,19 +10,19 @@
               {{ $t('footer.navigate') }}
             </h6>
             <p class="mb-2.5 text-xs">
-              <nuxt-link to="">{{ $t('footer.blog') }}</nuxt-link>
+              <NuxtLinkLocale to="">{{ $t('footer.blog') }}</NuxtLinkLocale>
             </p>
             <p class="mb-2.5 text-xs">
-              <nuxt-link to="">{{ $t('footer.about_us') }}</nuxt-link>
+              <NuxtLinkLocale to="">{{ $t('footer.about_us') }}</NuxtLinkLocale>
             </p>
             <p class="mb-2.5 text-xs">
-              <nuxt-link to="">{{ $t('footer.contact_us') }}</nuxt-link>
+              <NuxtLinkLocale to="">{{ $t('footer.contact_us') }}</NuxtLinkLocale>
             </p>
             <p class="mb-2.5 text-xs">
-              <nuxt-link to="">{{ $t('footer.shipping_returns') }}</nuxt-link>
+              <NuxtLinkLocale to="">{{ $t('footer.shipping_returns') }}</NuxtLinkLocale>
             </p>
             <p class="mb-2.5 text-xs">
-              <nuxt-link to="">{{ $t('footer.sitemap') }}</nuxt-link>
+              <NuxtLinkLocale to="">{{ $t('footer.sitemap') }}</NuxtLinkLocale>
             </p>
           </div>
           <!-- Categories section -->
@@ -31,25 +31,25 @@
               {{ $t('footer.categories') }}
             </h6>
             <p class="mb-2.5 text-xs">
-              <nuxt-link to="">{{ $t('footer.new_in') }}</nuxt-link>
+              <NuxtLinkLocale to="">{{ $t('footer.new_in') }}</NuxtLinkLocale>
             </p>
             <p class="mb-2.5 text-xs">
-              <nuxt-link to="">{{ $t('footer.makeup') }}</nuxt-link>
+              <NuxtLinkLocale to="">{{ $t('footer.makeup') }}</NuxtLinkLocale>
             </p>
             <p class="mb-2.5 text-xs">
-              <nuxt-link to="">{{ $t('footer.nail') }}</nuxt-link>
+              <NuxtLinkLocale to="">{{ $t('footer.nail') }}</NuxtLinkLocale>
             </p>
             <p class="mb-2.5 text-xs">
-              <nuxt-link to="">{{ $t('footer.beauty_accessories') }}</nuxt-link>
+              <NuxtLinkLocale to="">{{ $t('footer.beauty_accessories') }}</NuxtLinkLocale>
             </p>
             <p class="mb-2.5 text-xs">
-              <nuxt-link to="">{{ $t('footer.body_art') }}</nuxt-link>
+              <NuxtLinkLocale to="">{{ $t('footer.body_art') }}</NuxtLinkLocale>
             </p>
             <p class="mb-2.5 text-xs">
-              <nuxt-link to="">{{ $t('footer.makeup_tools') }}</nuxt-link>
+              <NuxtLinkLocale to="">{{ $t('footer.makeup_tools') }}</NuxtLinkLocale>
             </p>
             <p class="mb-2.5 text-xs">
-              <nuxt-link to="">{{ $t('footer.fragrance') }}</nuxt-link>
+              <NuxtLinkLocale to="">{{ $t('footer.fragrance') }}</NuxtLinkLocale>
             </p>
           </div>
           <!-- Popular Brands section -->
@@ -58,25 +58,25 @@
               {{ $t('footer.popular_brands') }}
             </h6>
             <p class="mb-2.5 text-xs">
-              <nuxt-link to="">{{ $t('footer.anna') }}</nuxt-link>
+              <NuxtLinkLocale to="">{{ $t('footer.anna') }}</NuxtLinkLocale>
             </p>
             <p class="mb-2.5 text-xs">
-              <nuxt-link to="">{{ $t('footer.benjamin_button') }}</nuxt-link>
+              <NuxtLinkLocale to="">{{ $t('footer.benjamin_button') }}</NuxtLinkLocale>
             </p>
             <p class="mb-2.5 text-xs">
-              <nuxt-link to="">{{ $t('footer.burberry') }}</nuxt-link>
+              <NuxtLinkLocale to="">{{ $t('footer.burberry') }}</NuxtLinkLocale>
             </p>
             <p class="mb-2.5 text-xs">
-              <nuxt-link to="">{{ $t('footer.carhart') }}</nuxt-link>
+              <NuxtLinkLocale to="">{{ $t('footer.carhart') }}</NuxtLinkLocale>
             </p>
             <p class="mb-2.5 text-xs">
-              <nuxt-link to="">{{ $t('footer.chanel') }}</nuxt-link>
+              <NuxtLinkLocale to="">{{ $t('footer.chanel') }}</NuxtLinkLocale>
             </p>
             <p class="mb-2.5 text-xs">
-              <nuxt-link to="">{{ $t('footer.coco_lee') }}</nuxt-link>
+              <NuxtLinkLocale to="">{{ $t('footer.coco_lee') }}</NuxtLinkLocale>
             </p>
             <p class="mb-2.5 text-xs">
-              <nuxt-link to="">{{ $t('btn.view_all') }}</nuxt-link>
+              <NuxtLinkLocale to="">{{ $t('btn.view_all') }}</NuxtLinkLocale>
             </p>
           </div>
           <!-- Customer Service section -->
@@ -85,19 +85,19 @@
               {{ $t('footer.customer_service') }}
             </h6>
             <p class="mb-2.5 text-xs">
-              <nuxt-link to="">{{ $t('footer.search_teams') }}</nuxt-link>
+              <NuxtLinkLocale to="">{{ $t('footer.search_teams') }}</NuxtLinkLocale>
             </p>
             <p class="mb-2.5 text-xs">
-              <nuxt-link to="">{{ $t('footer.advanced_search') }}</nuxt-link>
+              <NuxtLinkLocale to="">{{ $t('footer.advanced_search') }}</NuxtLinkLocale>
             </p>
             <p class="mb-2.5 text-xs">
-              <nuxt-link to="">{{ $t('footer.help_faqs') }}</nuxt-link>
+              <NuxtLinkLocale to="">{{ $t('footer.help_faqs') }}</NuxtLinkLocale>
             </p>
             <p class="mb-2.5 text-xs">
-              <nuxt-link to="">{{ $t('footer.ask_an_beauty_expert') }}</nuxt-link>
+              <NuxtLinkLocale to="">{{ $t('footer.ask_an_beauty_expert') }}</NuxtLinkLocale>
             </p>
             <p class="mb-2.5 text-xs">
-              <nuxt-link to="">{{ $t('footer.find_a_store') }}</nuxt-link>
+              <NuxtLinkLocale to="">{{ $t('footer.find_a_store') }}</NuxtLinkLocale>
             </p>
           </div>
           <!-- Info section -->
@@ -106,19 +106,19 @@
               {{ $t('footer.info') }}
             </h6>
             <p class="mb-2.5 text-xs">
-              <nuxt-link to="">{{ $t('footer.685_market_street') }}</nuxt-link>
+              <NuxtLinkLocale to="">{{ $t('footer.685_market_street') }}</NuxtLinkLocale>
             </p>
             <p class="mb-2.5 text-xs">
-              <nuxt-link to="">{{ $t('footer.san_francisco_ca_94105') }}</nuxt-link>
+              <NuxtLinkLocale to="">{{ $t('footer.san_francisco_ca_94105') }}</NuxtLinkLocale>
             </p>
             <p class="mb-2.5 text-xs">
-              <nuxt-link to="">{{ $t('footer.united_states') }}</nuxt-link>
+              <NuxtLinkLocale to="">{{ $t('footer.united_states') }}</NuxtLinkLocale>
             </p>
             <p class="mb-2.5 text-xs mt-6">
-              <nuxt-link to="">{{ $t('footer.call_us_at') }} 1-888-699-8900</nuxt-link>
+              <NuxtLinkLocale to="">{{ $t('footer.call_us_at') }} 1-888-699-8900</NuxtLinkLocale>
             </p>
             <p class="mb-2.5 text-xs">
-              <nuxt-link to="">{{ $t('footer.email') }} email@cospora.com</nuxt-link>
+              <NuxtLinkLocale to="">{{ $t('footer.email') }} email@cospora.com</NuxtLinkLocale>
             </p>
           </div>
         </div>

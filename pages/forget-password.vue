@@ -28,7 +28,7 @@
                 <span v-else>{{ $t('btn.reset_password') }}</span>
               </button>
               <span>{{ $t('form.or') }}</span>
-              <nuxt-link to="" class="text-blue-500 cursor-pointer">{{ $t('btn.cancel') }}</nuxt-link>
+              <NuxtLinkLocale to="" class="text-blue-500 cursor-pointer">{{ $t('btn.cancel') }}</NuxtLinkLocale>
             </div>
           </client-only>
         </div>

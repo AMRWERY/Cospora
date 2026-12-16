@@ -35,8 +35,13 @@ provideHeadlessUseId(() => useId())
 //   initTWE({ Tooltip });
 // });
 
+const { locale } = useI18n()
 useHead({
   titleTemplate: 'Cospora',
+  htmlAttrs: {
+    lang: computed(() => locale.value),
+    dir: computed(() => (locale.value === 'ar' ? 'rtl' : 'ltr')),
+  },
 })
 </script>
 

@@ -70,7 +70,8 @@
 const store = useAuthStore()
 const loading = ref(false);
 const errorMessage = ref('');
-const router = useRouter()
+const router = useRouter();
+const localePath = useLocalePath();
 const { t } = useI18n()
 
 const showToast = ref(false);
@@ -107,13 +108,13 @@ const signUp = async () => {
     });
     store.setWelcomeMessageVisibility(true);
     setTimeout(() => {
-      router.replace('/');
+      router.replace(localePath("/"));
     }, 3000);
   }
   catch (error) {
     // console.error("Sign-up failed:", error);
     errorMessage.value = t('form.sign_up_failed_please_check_your_information_and_try_again');
-    router.replace("/register");
+    router.replace(localePath("/register"));
   } finally {
     loading.value = false;
   }

@@ -3,7 +3,7 @@
     <div class="flex flex-col items-center justify-between max-w-5xl gap-3 mx-auto sm:flex-row">
       <p class="text-xs text-center sm:text-start">{{ $t('cookie.message') }}</p>
       <div class="flex items-center gap-4 shrink-0">
-        <nuxt-link to="/faqs" class="text-xs underline">{{ $t('cookie.privacy') }}</nuxt-link>
+        <NuxtLinkLocale to="/faqs" class="text-xs underline">{{ $t('cookie.privacy') }}</NuxtLinkLocale>
         <button type="button" class="px-4 py-1.5 text-xs font-semibold text-gray-900 bg-white rounded"
           @click="prefs.acceptCookies()">
           {{ $t('cookie.accept') }}

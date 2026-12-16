@@ -28,16 +28,16 @@
         </div>
 
         <div class="mt-2 text-center">
-          <nuxt-link to="/forget-password" class="text-sm text-gray-500" @click="navigateToRegister">
+          <NuxtLinkLocale to="/forget-password" class="text-sm text-gray-500" @click="navigateToRegister">
             {{ $t('form.forget_your_password') }}
-          </nuxt-link>
+          </NuxtLinkLocale>
         </div>
 
         <div class="pt-4 mb-0 space-y-4 rounded-lg">
-          <nuxt-link to="/register" type="button" @click="navigateToRegister"
+          <NuxtLinkLocale to="/register" type="button" @click="navigateToRegister"
             class="block w-full px-5 py-2 text-sm font-medium text-center text-white transition duration-300 bg-black border border-black rounded-md hover:bg-red-600 hover:text-white">
             {{ $t('form.create_account') }}
-          </nuxt-link>
+          </NuxtLinkLocale>
         </div>
       </div>
     </div>
@@ -56,7 +56,8 @@
 const store = useAuthStore()
 const loading = ref(false);
 const errorMessage = ref('');
-const router = useRouter()
+const router = useRouter();
+const localePath = useLocalePath();
 const dialogVisible = ref(true);
 const { t } = useI18n()
 
@@ -85,7 +86,7 @@ const signIn = async () => {
     toastIcon.value = 'mdi:check-circle';
     dialogVisible.value = false;
     setTimeout(() => {
-      router.replace('/');
+      router.replace(localePath("/"));
     }, 6000);
   } catch (error) {
     if (error === 'Your account has been blocked.') {

@@ -82,15 +82,15 @@
             </div>
 
             <div class="space-y-3">
-              <nuxt-link to="/checkout" type="button" @click="closeCart"
+              <NuxtLinkLocale to="/checkout" type="button" @click="closeCart"
                 class="flex items-center justify-center w-full px-5 py-2 text-sm font-medium text-white transition duration-300 border rounded-md bg-rose-500">
                 {{ $t('btn.checkout_now') }}
                 <icon name="material-symbols-light:arrow-circle-right" class="w-5 h-5 transition-all ms-2" />
-              </nuxt-link>
-              <nuxt-link to="/shopping-cart" type="button" @click="closeCart"
+              </NuxtLinkLocale>
+              <NuxtLinkLocale to="/shopping-cart" type="button" @click="closeCart"
                 class="block w-full px-5 py-2 text-sm font-medium text-center text-black transition duration-300 bg-white border border-black rounded-md hover:bg-black hover:text-white">
                 {{ $t('btn.view_cart') }}
-              </nuxt-link>
+              </NuxtLinkLocale>
             </div>
           </div>
         </div>

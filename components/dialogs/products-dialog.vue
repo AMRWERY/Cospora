@@ -76,22 +76,22 @@
                             </div>
                             <div class="pb-6 mb-4">
                               <div class="flex flex-wrap -mb-2">
-                                <nuxt-link to="" class="w-16 p-4 mb-2 text-xs text-center border rounded-full me-4">
+                                <NuxtLinkLocale to="" class="w-16 p-4 mb-2 text-xs text-center border rounded-full me-4">
                                   <span class="block">00</span>
                                   <span class="block">days</span>
-                                </nuxt-link>
-                                <nuxt-link to="" class="w-16 p-4 mb-2 text-xs text-center border rounded-full me-4">
+                                </NuxtLinkLocale>
+                                <NuxtLinkLocale to="" class="w-16 p-4 mb-2 text-xs text-center border rounded-full me-4">
                                   <span class="block">00</span>
                                   <span class="block">hours</span>
-                                </nuxt-link>
-                                <nuxt-link to="" class="w-16 p-4 mb-2 text-xs text-center border rounded-full me-4">
+                                </NuxtLinkLocale>
+                                <NuxtLinkLocale to="" class="w-16 p-4 mb-2 text-xs text-center border rounded-full me-4">
                                   <span class="block">00</span>
                                   <span class="block">mins</span>
-                                </nuxt-link>
-                                <nuxt-link to="" class="w-16 p-4 mb-2 text-xs text-center border rounded-full me-4">
+                                </NuxtLinkLocale>
+                                <NuxtLinkLocale to="" class="w-16 p-4 mb-2 text-xs text-center border rounded-full me-4">
                                   <span class="block">00</span>
                                   <span class="block">secs</span>
-                                </nuxt-link>
+                                </NuxtLinkLocale>
                               </div>
                             </div>
                             <p class="inline-flex items-center text-2xl font-semibold text-gray-700 dark:text-gray-400">

@@ -33,7 +33,7 @@
                     <h3 class="sr-only">Categories</h3>
                     <ul role="list" class="px-2 py-3 font-medium text-gray-900">
                       <li v-for="category in subCategories" :key="category.name">
-                        <nuxt-link :to="category.route" class="block px-2 py-3">{{ category.name }}</nuxt-link>
+                        <NuxtLinkLocale :to="category.route" class="block px-2 py-3">{{ category.name }}</NuxtLinkLocale>
                       </li>
                     </ul>
 
@@ -279,8 +279,8 @@
                   <ul role="list"
                     class="pb-6 mt-4 space-y-1 text-sm font-medium text-gray-900 border-b border-gray-200">
                     <li v-for="category in subCategories" :key="category.name">
-                      <nuxt-link :to="category.route" class="cursor-pointer hover:underline">{{ category.name
-                        }}</nuxt-link>
+                      <NuxtLinkLocale :to="category.route" class="cursor-pointer hover:underline">{{ category.name
+                        }}</NuxtLinkLocale>
                     </li>
                   </ul>
                   <HeadlessDisclosure as="div" class="py-6 border-b border-gray-200" v-slot="{ open }">

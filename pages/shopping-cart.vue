@@ -14,10 +14,10 @@
       <div class="max-w-screen-xl px-4 mx-auto 2xl:px-0">
         <div class="flex items-center justify-between">
           <h2 class="text-xl font-semibold text-gray-900 dark:text-white sm:text-2xl">{{ $t('cart.your_cart') }}</h2>
-          <nuxt-link to="" class="inline-flex items-center text-sm cursor-pointer hover:underline">
+          <NuxtLinkLocale to="" class="inline-flex items-center text-sm cursor-pointer hover:underline">
             {{ $t('cart.continue_shopping') }}
             <icon name="material-symbols:keyboard-arrow-right" class="w-4 h-4 mt-0.5" />
-          </nuxt-link>
+          </NuxtLinkLocale>
         </div>
 
         <div class="mt-6 sm:mt-8 md:gap-6 lg:flex lg:items-start xl:gap-8">
@@ -27,13 +27,13 @@
                 class="p-4 bg-white border border-gray-200 rounded-lg shadow-sm dark:border-gray-700 dark:bg-gray-800 md:p-6"
                 v-if="cartStore.cart.length > 0" v-for="item in cartStore.cart" :key="item.id">
                 <div class="space-y-4 md:flex md:items-center md:justify-between md:gap-6 md:space-y-4">
-                  <nuxt-link to="" class="shrink-0 md:order-1">
+                  <NuxtLinkLocale to="" class="shrink-0 md:order-1">
                     <img class="w-20 h-20 dark:hidden" :src="item.imgOne" />
-                  </nuxt-link>
+                  </NuxtLinkLocale>
                   <div class="flex-1 w-full min-w-0 space-y-4 md:order-2">
                     <div class="flex">
-                      <nuxt-link to="" class="text-base font-medium text-gray-900 hover:underline dark:text-white">{{
-                        item.title }}</nuxt-link>
+                      <NuxtLinkLocale to="" class="text-base font-medium text-gray-900 hover:underline dark:text-white">{{
+                        item.title }}</NuxtLinkLocale>
                       <div class="flex justify-center text-end md:order-4 md:w-32 space-s-2 ms-auto">
                         <p class="text-base font-bold text-gray-900 dark:text-white">{{ format(item.price) }}</p>
                         <p class="mt-0.5 text-sm text-gray-400 line-through dark:text-white" v-if="item.originalPrice">
@@ -119,9 +119,9 @@
                     class="block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm/6" />
                 </div>
               </div>
-              <nuxt-link to="/checkout" type="button"
+              <NuxtLinkLocale to="/checkout" type="button"
                 class="block w-full px-5 py-2 text-sm font-medium text-center text-white transition duration-300 bg-black border border-black rounded-md hover:bg-red-600 hover:text-white">{{
-                  $t('btn.proceed_to_checkout') }}</nuxt-link>
+                  $t('btn.proceed_to_checkout') }}</NuxtLinkLocale>
             </div>
 
             <div
@@ -158,10 +158,10 @@
                       class="block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm/6" />
                   </div>
                 </div>
-                <nuxt-link to="" type="submit"
+                <NuxtLinkLocale to="" type="submit"
                   class="block w-full px-5 py-2 text-sm font-medium text-center text-black transition duration-300 bg-white border border-black rounded-md hover:bg-black hover:text-white">
                   {{ $t('btn.calculate_shipping') }}
-                </nuxt-link>
+                </NuxtLinkLocale>
               </form>
             </div>
           </div>

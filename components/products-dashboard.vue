@@ -36,11 +36,11 @@
         </div>
 
         <div class="flex items-end w-full sm:w-auto ms-auto">
-          <nuxt-link to="/products/add-products" type="button"
+          <NuxtLinkLocale to="/products/add-products" type="button"
             class="flex items-center px-4 py-2.5 text-sm font-semibold text-white bg-indigo-600 rounded-md shadow-sm hover:bg-indigo-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">
             <icon name="ep:plus" class="w-5 h-5 me-2" />
             <span>{{ $t('btn.add_product') }}</span>
-          </nuxt-link>
+          </NuxtLinkLocale>
         </div>
       </div>
 
@@ -59,29 +59,29 @@
           v-for="product in paginatedProducts" :key="product.id">
           <!-- Card Body with Flex Layout -->
           <div class="flex flex-col h-full">
-            <nuxt-link to="" class="relative flex mx-3 mt-3 overflow-hidden h-60 rounded-xl">
+            <NuxtLinkLocale to="" class="relative flex mx-3 mt-3 overflow-hidden h-60 rounded-xl">
               <img class="absolute top-0 right-0 object-cover w-full h-full peer" :src="product.imgOne" />
               <img
                 class="absolute top-0 object-cover w-full h-full transition-all duration-1000 delay-100 peer -right-96 hover:right-0 peer-hover:right-0"
                 :src="product.imgTwo" />
-              <nuxt-link :to="`/products/edit-product/${product.id}`" type="button"
+              <NuxtLinkLocale :to="`/products/edit-product/${product.id}`" type="button"
                 class="absolute bg-white rounded-full shadow-lg top-2 end-2" data-twe-toggle="tooltip"
                 data-twe-placement="top" :title="$t('tooltip.edit_product')">
                 <icon name="ep:edit" class="text-gray-600" />
-              </nuxt-link>
+              </NuxtLinkLocale>
               <button @click="deleteProduct(product.id)" class="absolute bg-white rounded-full shadow-lg top-10 end-2"
                 data-twe-toggle="tooltip" data-twe-placement="top" :title="$t('tooltip.delete_product')">
                 <icon v-if="deleteProd === product.id" name="svg-spinners:6-dots-rotate" size="20px"
                   class="text-red-500" />
                 <icon name="ep:delete" class="text-red-600" v-else />
               </button>
-            </nuxt-link>
+            </NuxtLinkLocale>
             <div class="flex flex-col justify-end flex-grow px-5 pb-2 mt-6">
-              <nuxt-link to="">
+              <NuxtLinkLocale to="">
                 <h5 class="text-xl tracking-tight text-slate-900">
                   {{ product.title }}
                 </h5>
-              </nuxt-link>
+              </NuxtLinkLocale>
               <div class="flex items-center justify-between mt-2">
                 <p>
                   <span class="text-3xl font-bold text-slate-900 me-2">${{ product.price }}</span>

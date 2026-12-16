@@ -14,7 +14,7 @@
           class="px-8 py-4 text-sm font-semibold text-black bg-white rounded hover:bg-gray-200">
           Accept Cookies
         </button>
-        <nuxt-link to="" class="text-sm font-semibold underline underline-offset-2">Privacy Policy</nuxt-link>
+        <NuxtLinkLocale to="" class="text-sm font-semibold underline underline-offset-2">Privacy Policy</NuxtLinkLocale>
       </div>
     </div>
   </div>

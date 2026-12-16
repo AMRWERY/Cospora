@@ -8,7 +8,7 @@
         <Slide v-for="(item, index) in products" :key="index">
           <div class="carousel__item">
             <div class="relative flex flex-col w-full max-w-xs my-10 overflow-hidden bg-white group">
-              <nuxt-link class="relative flex mx-3 mt-3 overflow-hidden h-60 rounded-xl" to="">
+              <NuxtLinkLocale class="relative flex mx-3 mt-3 overflow-hidden h-60 rounded-xl" to="">
                 <div class="relative w-full h-full">
                   <img class="absolute top-0 object-cover w-full h-full transition-all duration-500 ease-in-out end-0"
                     :src="item.imgOne" />
@@ -25,7 +25,7 @@
                   <p class="px-2 mt-1 bg-green-600 rounded" v-if="item.productTypes.includes('custom')">{{
                     $t('home.custom') }}</p>
                 </div>
-              </nuxt-link>
+              </NuxtLinkLocale>
 
               <button type="button" class="absolute z-10 mt-5 rounded-full top-2 end-5"
                 @click.stop="toggleWishlist(item)">
@@ -43,12 +43,12 @@
               </div>
 
               <div class="px-5 pb-5 mt-4">
-                <nuxt-link to="">
+                <NuxtLinkLocale to="">
                   <h5 class="text-xs font-bold tracking-tight capitalize truncate text-slate-900">
                     {{ item.title }}
                   </h5>
                   <p class="truncate">{{ item.subtitle }}</p>
-                </nuxt-link>
+                </NuxtLinkLocale>
                 <div class="flex flex-col items-center justify-between mt-2 mb-5 font-semibold text-center ms-1">
                   <p>
                     <span class="text-gray-500 line-through dark:text-gray-400 me-1" v-if="item.originalPrice">{{ format(item.originalPrice) }}</span>
