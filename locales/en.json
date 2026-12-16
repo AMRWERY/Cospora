@@ -374,5 +374,32 @@
     "clear": "Clear all",
     "compare_n": "Compare ({n})",
     "max_reached": "You can compare up to {max} products."
+  },
+  "product": {
+    "offer_ends_in": "Limited-time offer ends in:",
+    "days": "days",
+    "hours": "hours",
+    "mins": "mins",
+    "secs": "secs",
+    "sold_in_hours": "{n} sold in last {hours} hours",
+    "viewing": "{n} customers are viewing this product",
+    "no_description": "No description available yet.",
+    "review_count": "({n} reviews)",
+    "write_review": "Write a review",
+    "rating": "Rating",
+    "your_comment": "Your comment",
+    "submit_review": "Submit review",
+    "review_invalid": "Please enter your name, a rating and a comment.",
+    "review_thanks": "Thanks! Your review was added.",
+    "tabs": {
+      "description": "Description",
+      "reviews": "Customer Reviews",
+      "shipping": "Shipping & Returns"
+    },
+    "shipping": {
+      "returns": "Not happy with your order? Return unused items within 30 days for a full refund.",
+      "delivery": "Orders ship within 1-2 business days and arrive in 3-7 business days.",
+      "cost": "Shipping is calculated at checkout based on weight and destination."
+    }
   }
 }

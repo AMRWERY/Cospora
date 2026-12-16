@@ -34,7 +34,7 @@
                 <div class="flex">
                   <div class="ms-auto text-[#e7040f] flex">
                     <icon name="fa-solid:fire" size="13px" class="me-2" />
-                    <p class="text-xs">15 sold in last 18 hours</p>
+                    <p class="text-xs">{{ $t('product.sold_in_hours', { n: proof.sold.value, hours: proof.hours.value }) }}</p>
                   </div>
                 </div>
                 <div class="my-8 space-y-2">
@@ -48,29 +48,7 @@
                     store.selectedProduct?.availability }}</span>
                   </p>
                 </div>
-                <div class="mb-5">
-                  <p class="text-xs font-thin underline">Limited-Time Offers, End in:</p>
-                </div>
-                <div class="pb-6 mb-4">
-                  <div class="flex flex-wrap -mb-2">
-                    <NuxtLinkLocale to="" class="w-16 p-4 mb-2 text-xs text-center border rounded-full me-4">
-                      <span class="block">00</span>
-                      <span class="block">days</span>
-                    </NuxtLinkLocale>
-                    <NuxtLinkLocale to="" class="w-16 p-4 mb-2 text-xs text-center border rounded-full me-4">
-                      <span class="block">00</span>
-                      <span class="block">hours</span>
-                    </NuxtLinkLocale>
-                    <NuxtLinkLocale to="" class="w-16 p-4 mb-2 text-xs text-center border rounded-full me-4">
-                      <span class="block">00</span>
-                      <span class="block">mins</span>
-                    </NuxtLinkLocale>
-                    <NuxtLinkLocale to="" class="w-16 p-4 mb-2 text-xs text-center border rounded-full me-4">
-                      <span class="block">00</span>
-                      <span class="block">secs</span>
-                    </NuxtLinkLocale>
-                  </div>
-                </div>
+                <promo-countdown />
                 <p class="inline-flex items-center text-2xl font-semibold text-gray-700 dark:text-gray-400">
                   <span class="text-gray-500 line-through dark:text-gray-400"
                     v-if="store.selectedProduct?.originalPrice">{{ format(store.selectedProduct?.originalPrice) }}</span>
@@ -182,11 +160,12 @@
 
               <div class="flex items-center text-xs space-s-2">
                 <icon name="entypo:eye" class="text-lg" />
-                <p>193 customers are viewing this product</p>
+                <p>{{ $t('product.viewing', { n: proof.viewing.value }) }}</p>
               </div>
             </div>
           </div>
         </div>
+        <product-tabs :product="store.selectedProduct" />
       </div>
     </section>
   </div>
@@ -194,6 +173,7 @@
 
 <script setup lang="ts">
 const { format } = useCurrency()
+const proof = useSocialProof(() => store.selectedProduct?.id)
 const config = {
   itemsToShow: 4,
   wrapAround: true,
