@@ -1,8 +1,8 @@
 <template>
   <div>
     <!-- grid cards -->
-    <div class="grid grid-cols-1 mt-6 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3 xl:gap-x-8" v-if="view === 'grid'">
-      <div class="relative group" v-for="(card, index) in paginatedProducts" :key="card.id">
+    <TransitionGroup tag="div" name="card-list" class="grid grid-cols-1 mt-6 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3 xl:gap-x-8" v-if="view === 'grid'">
+      <div class="relative transition-transform duration-300 group hover:-translate-y-1" v-for="(card, index) in paginatedProducts" :key="card.id">
         <NuxtLinkLocale class="relative flex mx-3 mt-3 overflow-hidden h-60 rounded-xl"
           :to="`/accessories/details/${card.id}`">
           <div class="relative w-full h-full">
@@ -54,7 +54,7 @@
           </div> -->
         </div>
       </div>
-    </div>
+    </TransitionGroup>
 
     <!-- table cards -->
     <div class="mb-10 gap-y-10" v-for="(card, index) in paginatedProducts" :key="card.id" v-if="view === 'table'">

@@ -73,3 +73,54 @@ html, body { transition: background-color 0.3s ease, color 0.3s ease; }
 }
 :where(.dark) ::placeholder { color: #6b7280; }
 :where(.dark) img { filter: brightness(0.92); }
+
+/* ------------------------------------------------------------------
+   Motion
+------------------------------------------------------------------- */
+/* scroll reveal (v-reveal) */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* product grid enter / leave / reorder (TransitionGroup name="card-list") */
+.card-list-enter-active,
+.card-list-leave-active { transition: opacity 0.35s ease, transform 0.35s ease; }
+.card-list-enter-from,
+.card-list-leave-to { opacity: 0; transform: scale(0.95) translateY(8px); }
+.card-list-move { transition: transform 0.4s ease; }
+
+/* app skeleton -> content fade */
+.fade-enter-active,
+.fade-leave-active { transition: opacity 0.35s ease; }
+.fade-enter-from,
+.fade-leave-to { opacity: 0; }
+
+/* consistent hover / press feedback on interactive elements */
+a, button {
+  transition-property: color, background-color, border-color, opacity, transform, box-shadow;
+  transition-duration: 0.2s;
+  transition-timing-function: ease;
+}
+button:not(:disabled):active { transform: scale(0.97); }
+
+/* lighter page blur than before */
+.page-enter-from,
+.page-leave-to { filter: blur(0.35rem); }
+
+/* respect the user's motion settings */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal { opacity: 1; transform: none; }
+}

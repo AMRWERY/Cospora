@@ -1,10 +1,11 @@
 <template>
   <div>
-    <ClientOnly v-if="isLoading">
+    <Transition name="fade" mode="out-in">
+    <ClientOnly v-if="isLoading" key="skeleton">
       <skeleton-loader-main />
     </ClientOnly>
 
-    <ClientOnly v-else>
+    <ClientOnly v-else key="app">
       <NuxtRouteAnnouncer />
       <!-- <NuxtLoadingIndicator /> -->
       <NuxtLayout>
@@ -14,6 +15,7 @@
         <scroll-to-top />
       </NuxtLayout>
     </ClientOnly>
+    </Transition>
   </div>
 </template>
 
@@ -23,7 +25,7 @@ const isLoading = ref(true);
 onMounted(() => {
   setTimeout(() => {
     isLoading.value = false;
-  }, 5000);
+  }, 1200);
 });
 
 // Use SSR-safe IDs for Headless UI
