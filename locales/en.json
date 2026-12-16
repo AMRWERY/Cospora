@@ -401,5 +401,16 @@
       "delivery": "Orders ship within 1-2 business days and arrive in 3-7 business days.",
       "cost": "Shipping is calculated at checkout based on weight and destination."
     }
+  },
+  "search": {
+    "title": "Search",
+    "open": "Open search",
+    "submit": "Search",
+    "placeholder": "Search products...",
+    "enter_term": "Type something to search our products.",
+    "trending": "Trending searches",
+    "loading": "Searching...",
+    "results_for": "{n} results found for \"{q}\"",
+    "no_results": "No products found for \"{q}\". Try a different word."
   }
 }

@@ -184,6 +184,8 @@
                 </transition>
               </HeadlessMenu>
 
+              <search-box class="me-4" />
+
               <!-- Toggle Language -->
               <NuxtLinkLocale class="me-4 text-neutral-600 dark:text-white" :to="switchLocalePath('en')" role="button" v-if="isRTL">
                 <span class="[&>svg]:w-5">
