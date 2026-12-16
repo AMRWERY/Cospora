@@ -12,9 +12,8 @@
               class="absolute top-0 object-cover w-full h-full transition-all duration-500 ease-in-out opacity-0 end-0 group-hover:opacity-100"
               :src="card.imgTwo" />
           </div>
-          <div class="absolute px-2 py-1 text-xs text-white bg-opacity-50 top-2 start-2">
-            <p v-if="card.sale" class="px-2 py-1 text-white bg-red-500 rounded">Sale</p>
-            <p class="px-2 py-1 mt-1 text-white bg-black rounded" v-if="card.new">New</p>
+          <div class="absolute top-2 start-2">
+            <product-badges :product="card" />
           </div>
         </nuxt-link>
         <div class="transition-opacity opacity-0 group-hover:opacity-100">
@@ -43,6 +42,7 @@
               <span class="text-sm text-gray-400 line-through me-2" v-if="card.originalPrice">{{ format(card.originalPrice) }}</span>
               <span class="text-sm text-red-700">{{ format(card.price) }}</span>
             </p>
+            <color-swatches :colors="card.colors" />
           </div>
 
           <!-- Select Options Button -->
@@ -71,8 +71,7 @@
               :src="card.imgTwo" />
           </div>
           <div class="absolute px-2 py-1 text-xs text-white bg-opacity-50 top-2 start-2">
-            <p v-if="card.sale" class="px-2 py-1 text-white bg-red-500 rounded">Sale</p>
-            <p class="px-2 py-1 mt-1 text-white bg-black rounded" v-if="card.new">New</p>
+            <product-badges :product="card" />
           </div>
         </nuxt-link>
 
@@ -90,6 +89,7 @@
               </p>
             </div>
           </div>
+          <color-swatches :colors="card.colors" />
           <div class="mt-1">
             <p class="text-xs text-gray-700">{{ card.gridDesc }}</p>
           </div>
@@ -152,9 +152,15 @@ const category = computed(() => {
   return '';
 });
 
+const collectionView = useCollectionViewStore();
+
 const filteredProducts = computed(() => {
-  return products.value.filter((product) => product.subCategoryTitle === category.value);
+  const inCategory = products.value.filter((product) => product.subCategoryTitle === category.value);
+  return sortProducts(inCategory, collectionView.sortBy);
 });
+
+// back to page 1 whenever sorting or page size changes
+watch(() => [collectionView.sortBy, collectionView.perPage], () => { currentPage.value = 1; });
 
 // const isFavorite = ref(products.value.map(() => false));
 const isCompare = ref(products.value.map(() => false));
@@ -193,17 +199,16 @@ const props = defineProps({
 })
 
 const currentPage = ref(1);
-const perPage = 5;
 
 // Calculate paginated products
 const paginatedProducts = computed(() => {
-  const startIndex = (currentPage.value - 1) * perPage;
-  const endIndex = startIndex + perPage;
+  const startIndex = (currentPage.value - 1) * collectionView.perPage;
+  const endIndex = startIndex + collectionView.perPage;
   return filteredProducts.value.slice(startIndex, endIndex);
 });
 
 // Total pages for pagination based on filtered products
-const totalPages = computed(() => Math.ceil(filteredProducts.value.length / perPage));
+const totalPages = computed(() => Math.ceil(filteredProducts.value.length / collectionView.perPage));
 
 // Handle page change event from Pagination component
 const onPageChanged = (newPage) => {

@@ -9,6 +9,7 @@
       </div>
       <Footer />
       <cookie-banner />
+      <recent-purchase-popup />
     </div>
   </div>
 </template>

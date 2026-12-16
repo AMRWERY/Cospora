@@ -43,7 +43,7 @@
         </aside>
 
         <!-- overlay component -->
-        <overlay :visible="showOverlay" />
+        <!-- <overlay :visible="showOverlay" /> -->
     </div>
 </template>
 

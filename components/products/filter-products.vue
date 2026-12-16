@@ -179,7 +179,7 @@
                 <div>
                   <HeadlessMenuButton
                     class="inline-flex justify-center text-sm font-medium text-gray-700 group hover:text-gray-900">
-                    Items per page
+                    {{ $t('collection.items_per_page') }}
                     <icon name="ic:twotone-keyboard-arrow-down"
                       class="text-gray-400 ms-1 -me-1 size-5 shrink-0 group-hover:text-gray-500" aria-hidden="true" />
                   </HeadlessMenuButton>
@@ -191,10 +191,9 @@
                   <HeadlessMenuItems
                     class="absolute z-10 w-20 mt-2 origin-top-right bg-white rounded-md shadow-2xl end-0 ring-1 ring-black/5 focus:outline-none">
                     <div class="py-1">
-                      <HeadlessMenuItem v-for="option in sortPagesOptions" :key="option.name" v-slot="{ active }">
-                        <nuxt-link :to="option.route"
-                          :class="[option.current ? 'font-medium text-gray-900' : 'text-gray-500', active ? 'bg-gray-100 outline-none' : '', 'block px-4 py-2 text-sm']">{{
-                            option.name }}</nuxt-link>
+                      <HeadlessMenuItem v-for="n in PER_PAGE_OPTIONS" :key="n" v-slot="{ active }">
+                        <button type="button" @click="collectionView.setPerPage(n)"
+                          :class="[collectionView.perPage === n ? 'font-medium text-gray-900' : 'text-gray-500', active ? 'bg-gray-100 outline-none' : '', 'block w-full text-start px-4 py-2 text-sm']">{{ n }}</button>
                       </HeadlessMenuItem>
                     </div>
                   </HeadlessMenuItems>
@@ -205,7 +204,7 @@
                 <div>
                   <HeadlessMenuButton
                     class="inline-flex justify-center text-sm font-medium text-gray-700 group hover:text-gray-900">
-                    Sort by
+                    {{ $t('collection.sort_by') }}
                     <icon name="ic:twotone-keyboard-arrow-down"
                       class="text-gray-400 ms-1 -me-1 size-5 shrink-0 group-hover:text-gray-500" aria-hidden="true" />
                   </HeadlessMenuButton>
@@ -217,10 +216,9 @@
                   <HeadlessMenuItems
                     class="absolute z-10 mt-2 origin-top-right bg-white rounded-md shadow-2xl end-0 w-44 ring-1 ring-black/5 focus:outline-none">
                     <div class="py-1">
-                      <HeadlessMenuItem v-for="option in sortByOptions" :key="option.name" v-slot="{ active }">
-                        <nuxt-link :to="option.route"
-                          :class="[option.current ? 'font-medium text-gray-900' : 'text-gray-500', active ? 'bg-gray-100 outline-none' : '', 'block px-4 py-2 text-sm']">{{
-                            option.name }}</nuxt-link>
+                      <HeadlessMenuItem v-for="key in SORT_OPTIONS" :key="key" v-slot="{ active }">
+                        <button type="button" @click="collectionView.setSort(key)"
+                          :class="[collectionView.sortBy === key ? 'font-medium text-gray-900' : 'text-gray-500', active ? 'bg-gray-100 outline-none' : '', 'block w-full text-start px-4 py-2 text-sm']">{{ $t('collection.sort.' + key) }}</button>
                       </HeadlessMenuItem>
                     </div>
                   </HeadlessMenuItems>
@@ -416,25 +414,8 @@
 </template>
 
 <script setup lang="ts">
-const sortPagesOptions = [
-  { name: '12', route: '', current: true },
-  { name: '16', route: '', current: false },
-  { name: '20', route: '', current: false },
-  { name: '24', route: '', current: false },
-  { name: '30', route: '', current: false },
-  { name: '50', route: '', current: false },
-]
-
-const sortByOptions = [
-  { name: 'Featured', route: '', current: true },
-  { name: 'Price, low to high', route: '', current: false },
-  { name: 'Price, high to low', route: '', current: false },
-  { name: 'Alphabetically, A-Z', route: '', current: false },
-  { name: 'Alphabetically, Z-A', route: '', current: false },
-  { name: 'Date, old to new', route: '', current: false },
-  { name: 'Date, new to old', route: '', current: false },
-  { name: 'Best Selling', route: '', current: false },
-]
+import { PER_PAGE_OPTIONS, SORT_OPTIONS } from '~/stores/collectionViewStore'
+const collectionView = useCollectionViewStore()
 
 const subCategories = [
   { name: 'Milancelos', route: '' },
