@@ -129,7 +129,6 @@
     "find_a_store": "ابحث عن متجر",
     "sign_in": "تسجيل الدخول",
     "your_profile": "ملفك الشخصي",
-    "dashboard": "لوحة التحكم",
     "order_summary": "ملخص الطلب",
     "new_in": "جديد في",
     "makeup": "مكياج",
@@ -142,11 +141,7 @@
     "lookbook": "لوك بوك",
     "new": "جديد",
     "brands": "ماركات",
-    "buy_theme": "شراء القالب",
-    "products": "المنتجات",
-    "add_categories": "إضافة الفئات",
-    "users": "المستخدمون",
-    "orders": "الطلبات"
+    "buy_theme": "شراء القالب"
   },
   "footer": {
     "navigate": "تصفح",
@@ -300,21 +295,6 @@
   },
   "other": {
     "you_may_also_like": "قد يعجبك أيضًا"
-  },
-  "dashboard": {
-    "orders_placed": "الطلبات المقدمة",
-    "inventory": "المخزون",
-    "customers": "العملاء",
-    "top_products": "المنتجات الأكثر مبيعًا",
-    "orders": "الطلبات",
-    "no_products_available": "لا توجد منتجات متاحة",
-    "users": "المستخدمون",
-    "email": "البريد الإلكتروني",
-    "first_name": "الاسم الأول",
-    "last_name": "الاسم الأخير",
-    "status": "الحالة",
-    "blocked": "محظور",
-    "active": "نشط"
   },
   "pagination": {
     "previous": "السابق",

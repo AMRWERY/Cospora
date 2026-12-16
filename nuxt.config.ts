@@ -33,20 +33,6 @@ export default defineNuxtConfig({
           file: page("collections/[id].vue"),
         });
       }
-
-      const routes = ["add-product", "edit-product"];
-      for (const router of routes) {
-        pages.push({
-          name: router,
-          path: "/products/add-products",
-          file: page("products/[...slug].vue"),
-        });
-        pages.push({
-          name: router,
-          path: "/products/edit-product/:id",
-          file: page("products/[...slug].vue"),
-        });
-      }
     },
   },
   routeRules: {
@@ -55,12 +41,6 @@ export default defineNuxtConfig({
     },
     "/makeup/(?!details).+": {
       redirect: "/collections/**",
-    },
-    "/add-product": {
-      redirect: "/products/add-products",
-    },
-    "/edit-product/(?!details).+": {
-      redirect: "/products/edit-product/**",
     },
   },
   tailwindcss: {

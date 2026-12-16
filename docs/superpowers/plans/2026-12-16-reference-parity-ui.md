@@ -120,3 +120,13 @@
 - [ ] **Step 1:** Run a one-off script (scratchpad, not committed) comparing key sets of `locales/en.json` and `locales/ar.json`; fix any asymmetry.
 - [ ] **Step 2:** `npx nuxi build` passes; dev-server pass over every new route in `ar` (RTL) with no console warnings about missing keys.
 - [ ] **Step 3:** Write `docs/superpowers/backend-followups.md` listing the backend/security items found (auth guards, card data in Firestore, order fields, mock-data composables to swap, 5s skeleton delay in `app.vue`). Commit.
+
+---
+
+## Addendum (requested during execution)
+Cross-cutting changes the user added mid-run; all new code is TypeScript and uses VueUse where it fits.
+
+- **Task 9 (done): locale-prefixed URLs** — `strategy: 'prefix'` (`/en`, `/ar`), `NuxtLinkLocale` for links, `localePath` for programmatic navigation, `<html lang dir>` from the active locale.
+- **Task 9b (done): remove admin** — dashboard, orders, users, categories and product-management pages, dashboard layout and components, their stores, apexcharts, admin-email checks.
+- **Task 10: dark / light mode.** `useColorMode` (VueUse, class strategy, persisted, `auto` follows OS) in `composables/useTheme.ts`; sun/moon toggle in the navbar; `.dark` overrides for the shared palette classes in `assets/css/tailwind.css` so every existing page is covered, then hand-tuned `dark:` classes on navbar, footer, product cards, product page, cart, checkout, new pages. No flash of wrong theme on load.
+- **Task 11: animations and transitions.** `v-reveal` scroll-reveal directive (IntersectionObserver, plugin `plugins/reveal.client.ts`), `TransitionGroup` for product grid / compare / cart / wishlist, consistent hover and press transitions on cards and buttons, smoother dialogs, skeleton-to-content fade (shorten the hard-coded 5 s skeleton to 1.2 s), everything disabled under `prefers-reduced-motion`.

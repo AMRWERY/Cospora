@@ -95,15 +95,7 @@
                         <span>{{ $t('layout.your_profile') }}</span>
                       </NuxtLinkLocale>
                     </HeadlessMenuItem>
-                    <HeadlessMenuItem v-slot="{ active }"
-                      v-if="store.isUserAuthenticated && userEmail === 'admin@cospora.com'">
-                      <NuxtLinkLocale to="/dashboard"
-                        :class="[active ? 'bg-gray-100 outline-none' : '', 'flex items-center px-4 py-2 text-sm text-gray-700 cursor-pointer space-s-4']">
-                        <icon name="heroicons-solid:presentation-chart-line" class="w-5 h-5 text-grey-700" />
-                        <span>{{ $t('layout.dashboard') }}</span>
-                      </NuxtLinkLocale>
-                    </HeadlessMenuItem>
-                    <HeadlessMenuItem v-slot="{ active }">
+<HeadlessMenuItem v-slot="{ active }">
                       <NuxtLinkLocale to="/order-summary"
                         :class="[active ? 'bg-gray-100 outline-none' : '', 'flex items-center px-4 py-2 text-sm text-gray-700 cursor-pointer space-s-4']">
                         <icon name="material-symbols-light:list-alt" class="w-5 h-5 text-grey-700" />
@@ -376,13 +368,6 @@ const logout = async () => {
   }
 };
 
-const userEmail = computed(() => {
-  if (typeof sessionStorage !== 'undefined') {
-    return sessionStorage.getItem('email');
-  } else {
-    return null;
-  }
-});
 
 const makeupCategories = [
   {

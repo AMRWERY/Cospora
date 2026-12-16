@@ -34,7 +34,6 @@
             </div>
             <div class="pb-4 mt-2 text-center">
               <h2 class="font-semibold">{{ firstName }} {{ lastName }}</h2>
-              <p class="text-gray-500">Admin</p>
             </div>
           </div>
         </div>

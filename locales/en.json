@@ -129,7 +129,6 @@
     "find_a_store": "Find A Store",
     "sign_in": "Sign In",
     "your_profile": "Your Profile",
-    "dashboard": "Dashboard",
     "order_summary": "Order Summary",
     "new_in": "New in",
     "makeup": "Makeup",
@@ -142,11 +141,7 @@
     "lookbook": "LookBook",
     "new": "New",
     "brands": "Brands",
-    "buy_theme": "Buy Theme",
-    "products": "Products",
-    "add_categories": "Add Categories",
-    "users": "Users",
-    "orders": "Orders"
+    "buy_theme": "Buy Theme"
   },
   "footer": {
     "navigate": "Navigate",
@@ -300,21 +295,6 @@
   },
   "other": {
     "you_may_also_like": "You may also like"
-  },
-  "dashboard": {
-    "orders_placed": "Orders Placed",
-    "inventory": "Inventory",
-    "customers": "Customers",
-    "top_products": "Top Products",
-    "orders": "Orders",
-    "no_products_available": "No products available",
-    "users": "Users",
-    "email": "Email",
-    "first_name": "First Name",
-    "last_name": "Last Name",
-    "status": "Status",
-    "blocked": "Blocked",
-    "active": "Active"
   },
   "pagination": {
     "previous": "Previous",
